@@ -10,7 +10,7 @@ use App\Models\Umkm;
 use App\Models\Produk;
 use Illuminate\Support\Facades\File;
 
-Route::get('/file_gambar/{folder}/{filename}', function (string $folder, string $filename) {
+$serveUploadImage = function (string $folder, string $filename) {
     abort_unless(in_array($folder, ['produk', 'profil'], true), 404);
 
     $path = public_path('uploads/' . $folder . '/' . basename($filename));
@@ -22,7 +22,18 @@ Route::get('/file_gambar/{folder}/{filename}', function (string $folder, string 
         'Access-Control-Allow-Origin' => '*',
         'Cache-Control'               => 'public, max-age=3600',
     ]);
-})->where('filename', '[A-Za-z0-9_.-]+')->name('file.gambar');
+};
+
+Route::get('/file_gambar/{folder}/{filename}', $serveUploadImage)
+    ->where('filename', '[A-Za-z0-9_.-]+')
+    ->name('file.gambar');
+
+// Fallback bila document root hosting (mis. public_html) tidak di-symlink ke
+// public/uploads milik Laravel: request /uploads/... tetap dilayani dari
+// public_path('uploads/...') agar gambar di website publik & admin tampil.
+Route::get('/uploads/{folder}/{filename}', $serveUploadImage)
+    ->where('filename', '[A-Za-z0-9_.-]+')
+    ->name('uploads.gambar');
 
 
 // ======================================================

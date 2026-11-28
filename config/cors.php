@@ -16,7 +16,7 @@
 */
 
 return [
-    'paths' => ['api/*', 'file_gambar/*', 'sanctum/csrf-cookie'],
+    'paths' => ['api/*', 'file_gambar/*', 'uploads/*', 'sanctum/csrf-cookie'],
 
     'allowed_methods' => ['*'],
 
