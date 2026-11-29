@@ -130,14 +130,14 @@
 
                             {{-- Tombol Konfirmasi --}}
                             <button type="button"
-                                onclick="document.getElementById('modal-konfirmasi-{{ $item->id }}').showModal()"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-500 text-white hover:bg-emerald-600 transition-colors">
+                                onclick="bukaModalPenarikan('modal-konfirmasi-{{ $item->id }}')"
+                                class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
                                 ✓ Konfirmasi Transfer
                             </button>
 
                             {{-- Tombol Tolak --}}
                             <button type="button"
-                                onclick="document.getElementById('modal-tolak-{{ $item->id }}').showModal()"
+                                onclick="bukaModalPenarikan('modal-tolak-{{ $item->id }}')"
                                 class="px-3 py-1.5 text-xs font-medium rounded-lg bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition-colors">
                                 Tolak
                             </button>
@@ -147,69 +147,6 @@
                         @endif
                     </td>
                 </tr>
-
-                {{-- Modal Konfirmasi --}}
-                @if(in_array($item->status, ['menunggu', 'diproses']))
-                <dialog id="modal-konfirmasi-{{ $item->id }}" class="rounded-2xl shadow-xl p-0 w-full max-w-md backdrop:bg-black/40">
-                    <form action="{{ route('admin.penarikan.konfirmasi', $item) }}" method="POST" class="p-6 space-y-4">
-                        @csrf
-                        <h3 class="text-base font-semibold text-gray-900">Konfirmasi Transfer Selesai</h3>
-                        <div class="bg-gray-50 rounded-xl p-4 space-y-1 text-sm">
-                            <div class="flex justify-between">
-                                <span class="text-gray-500">UMKM</span>
-                                <span class="font-medium">{{ $item->umkm->nama_usaha }}</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-500">Nominal</span>
-                                <span class="font-semibold text-emerald-600">Rp {{ number_format($item->nominal, 0, ',', '.') }}</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-500">Rekening</span>
-                                <span class="font-mono">{{ $item->no_rekening }}</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-500">Bank</span>
-                                <span>{{ $item->bank_nama }}</span>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="text-xs font-medium text-gray-700 block mb-1.5">Catatan (opsional)</label>
-                            <input type="text" name="catatan_admin" placeholder="cth: Transfer BCA 29 Nov 2026"
-                                class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-djajan-primary/30">
-                        </div>
-                        <div class="flex gap-2 justify-end pt-2">
-                            <button type="button" onclick="this.closest('dialog').close()"
-                                class="px-4 py-2 text-sm rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">Batal</button>
-                            <button type="submit"
-                                class="px-4 py-2 text-sm rounded-lg bg-emerald-500 text-white font-semibold hover:bg-emerald-600">
-                                Ya, Konfirmasi
-                            </button>
-                        </div>
-                    </form>
-                </dialog>
-
-                {{-- Modal Tolak --}}
-                <dialog id="modal-tolak-{{ $item->id }}" class="rounded-2xl shadow-xl p-0 w-full max-w-md backdrop:bg-black/40">
-                    <form action="{{ route('admin.penarikan.tolak', $item) }}" method="POST" class="p-6 space-y-4">
-                        @csrf
-                        <h3 class="text-base font-semibold text-gray-900">Tolak Permintaan Penarikan</h3>
-                        <p class="text-sm text-gray-600">{{ $item->umkm->nama_usaha }} — Rp {{ number_format($item->nominal, 0, ',', '.') }}</p>
-                        <div>
-                            <label class="text-xs font-medium text-gray-700 block mb-1.5">Alasan Penolakan <span class="text-red-500">*</span></label>
-                            <input type="text" name="catatan_admin" required placeholder="cth: Rekening tidak valid, silakan perbarui data rekening"
-                                class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-300">
-                        </div>
-                        <div class="flex gap-2 justify-end pt-2">
-                            <button type="button" onclick="this.closest('dialog').close()"
-                                class="px-4 py-2 text-sm rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">Batal</button>
-                            <button type="submit"
-                                class="px-4 py-2 text-sm rounded-lg bg-red-500 text-white font-semibold hover:bg-red-600">
-                                Tolak Request
-                            </button>
-                        </div>
-                    </form>
-                </dialog>
-                @endif
 
                 @empty
                 <tr>
@@ -228,6 +165,105 @@
     </div>
     @endif
 </div>
+
+{{-- Modal Konfirmasi & Tolak (di luar tabel agar posisi selalu center) --}}
+@foreach($penarikan as $item)
+    @if(in_array($item->status, ['menunggu', 'diproses']))
+    <div id="modal-konfirmasi-{{ $item->id }}"
+         onclick="if(event.target === this) tutupModalPenarikan(this.id)"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
+        <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl border border-gray-100 overflow-hidden">
+            <form action="{{ route('admin.penarikan.konfirmasi', $item) }}" method="POST" class="p-6 space-y-4">
+                @csrf
+                <div class="flex items-center justify-between gap-3">
+                    <h3 class="text-base font-bold text-gray-900">Konfirmasi Transfer Selesai</h3>
+                    <button type="button" onclick="tutupModalPenarikan('modal-konfirmasi-{{ $item->id }}')"
+                        class="text-gray-400 hover:text-gray-600 text-lg leading-none px-1">&times;</button>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-4 space-y-2 text-sm border border-gray-100">
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500">UMKM</span>
+                        <span class="font-semibold text-gray-900 text-right">{{ $item->umkm->nama_usaha ?? '-' }}</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500">Nominal</span>
+                        <span class="font-bold text-emerald-600">Rp {{ number_format($item->nominal, 0, ',', '.') }}</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500">Rekening</span>
+                        <span class="font-mono text-gray-900">{{ $item->no_rekening ?? '-' }}</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500">Bank</span>
+                        <span class="font-medium text-gray-900">{{ $item->bank_nama ?? '-' }} (a.n. {{ $item->atas_nama ?? '-' }})</span>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-gray-700 block mb-1.5">Catatan (opsional)</label>
+                    <input type="text" name="catatan_admin" placeholder="cth: Transfer {{ $item->bank_nama ?? 'Bank' }} {{ now()->format('d M Y') }}"
+                        class="w-full box-border border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-djajan-primary/30 focus:border-djajan-primary">
+                </div>
+                <div class="flex gap-2.5 justify-end pt-2">
+                    <button type="button" onclick="tutupModalPenarikan('modal-konfirmasi-{{ $item->id }}')"
+                        class="px-4 py-2 text-sm font-medium rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="px-4 py-2 text-sm rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 shadow-sm">
+                        Ya, Konfirmasi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-tolak-{{ $item->id }}"
+         onclick="if(event.target === this) tutupModalPenarikan(this.id)"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
+        <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl border border-gray-100 overflow-hidden">
+            <form action="{{ route('admin.penarikan.tolak', $item) }}" method="POST" class="p-6 space-y-4">
+                @csrf
+                <div class="flex items-center justify-between gap-3">
+                    <h3 class="text-base font-bold text-gray-900">Tolak Permintaan Penarikan</h3>
+                    <button type="button" onclick="tutupModalPenarikan('modal-tolak-{{ $item->id }}')"
+                        class="text-gray-400 hover:text-gray-600 text-lg leading-none px-1">&times;</button>
+                </div>
+                <p class="text-sm text-gray-600">{{ $item->umkm->nama_usaha ?? '-' }} — <span class="font-semibold text-gray-900">Rp {{ number_format($item->nominal, 0, ',', '.') }}</span></p>
+                <div>
+                    <label class="text-xs font-semibold text-gray-700 block mb-1.5">Alasan Penolakan <span class="text-red-500">*</span></label>
+                    <input type="text" name="catatan_admin" required placeholder="cth: Rekening tidak valid, silakan perbarui data rekening"
+                        class="w-full box-border border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-300 focus:border-red-500">
+                </div>
+                <div class="flex gap-2.5 justify-end pt-2">
+                    <button type="button" onclick="tutupModalPenarikan('modal-tolak-{{ $item->id }}')"
+                        class="px-4 py-2 text-sm font-medium rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="px-4 py-2 text-sm rounded-xl bg-red-600 text-white font-semibold hover:bg-red-700 shadow-sm">
+                        Tolak Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    @endif
+@endforeach
+
+<script>
+function bukaModalPenarikan(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('hidden');
+    el.classList.add('flex');
+}
+function tutupModalPenarikan(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('hidden');
+    el.classList.remove('flex');
+}
+</script>
 
 </div>
 @endsection
