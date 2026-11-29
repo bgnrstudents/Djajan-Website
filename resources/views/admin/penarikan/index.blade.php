@@ -166,50 +166,73 @@
     @endif
 </div>
 
-{{-- Modal Konfirmasi & Tolak (di luar tabel agar posisi selalu center) --}}
+</div>
+@endsection
+
+@push('modals')
+{{-- Modal Konfirmasi & Tolak (dirender di body agar blur menutupi seluruh layar termasuk sidebar & topbar) --}}
 @foreach($penarikan as $item)
     @if(in_array($item->status, ['menunggu', 'diproses']))
     <div id="modal-konfirmasi-{{ $item->id }}"
+         role="dialog"
+         aria-modal="true"
          onclick="if(event.target === this) tutupModalPenarikan(this.id)"
-         class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
-        <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl border border-gray-100 overflow-hidden">
-            <form action="{{ route('admin.penarikan.konfirmasi', $item) }}" method="POST" class="p-6 space-y-4">
+         style="backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);"
+         class="fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/50 backdrop-blur-md p-4 transition-opacity duration-200">
+        <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 overflow-hidden">
+            <form action="{{ route('admin.penarikan.konfirmasi', $item) }}" method="POST" class="p-6 space-y-5">
                 @csrf
-                <div class="flex items-center justify-between gap-3">
-                    <h3 class="text-base font-bold text-gray-900">Konfirmasi Transfer Selesai</h3>
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-gray-900 leading-snug">Konfirmasi Transfer Selesai</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">Pastikan dana sudah dikirim ke rekening UMKM.</p>
+                        </div>
+                    </div>
                     <button type="button" onclick="tutupModalPenarikan('modal-konfirmasi-{{ $item->id }}')"
-                        class="text-gray-400 hover:text-gray-600 text-lg leading-none px-1">&times;</button>
+                        aria-label="Tutup"
+                        class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors">
+                        &times;
+                    </button>
                 </div>
-                <div class="bg-gray-50 rounded-xl p-4 space-y-2 text-sm border border-gray-100">
+
+                <div class="bg-gray-50/90 rounded-xl p-4 space-y-2.5 text-sm border border-gray-100">
                     <div class="flex justify-between gap-4">
                         <span class="text-gray-500">UMKM</span>
                         <span class="font-semibold text-gray-900 text-right">{{ $item->umkm->nama_usaha ?? '-' }}</span>
                     </div>
-                    <div class="flex justify-between gap-4">
+                    <div class="flex justify-between gap-4 items-center">
                         <span class="text-gray-500">Nominal</span>
-                        <span class="font-bold text-emerald-600">Rp {{ number_format($item->nominal, 0, ',', '.') }}</span>
+                        <span class="font-bold text-emerald-600 text-base">Rp {{ number_format($item->nominal, 0, ',', '.') }}</span>
                     </div>
-                    <div class="flex justify-between gap-4">
+                    <div class="border-t border-gray-200/70 pt-2.5 flex justify-between gap-4">
                         <span class="text-gray-500">Rekening</span>
-                        <span class="font-mono text-gray-900">{{ $item->no_rekening ?? '-' }}</span>
+                        <span class="font-mono font-medium text-gray-900">{{ $item->no_rekening ?? '-' }}</span>
                     </div>
                     <div class="flex justify-between gap-4">
                         <span class="text-gray-500">Bank</span>
-                        <span class="font-medium text-gray-900">{{ $item->bank_nama ?? '-' }} (a.n. {{ $item->atas_nama ?? '-' }})</span>
+                        <span class="font-medium text-gray-900 text-right">{{ $item->bank_nama ?? '-' }} (a.n. {{ $item->atas_nama ?? '-' }})</span>
                     </div>
                 </div>
+
                 <div>
                     <label class="text-xs font-semibold text-gray-700 block mb-1.5">Catatan (opsional)</label>
                     <input type="text" name="catatan_admin" placeholder="cth: Transfer {{ $item->bank_nama ?? 'Bank' }} {{ now()->format('d M Y') }}"
-                        class="w-full box-border border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-djajan-primary/30 focus:border-djajan-primary">
+                        class="w-full box-border border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600">
                 </div>
-                <div class="flex gap-2.5 justify-end pt-2">
+
+                <div class="flex gap-2.5 justify-end pt-1">
                     <button type="button" onclick="tutupModalPenarikan('modal-konfirmasi-{{ $item->id }}')"
-                        class="px-4 py-2 text-sm font-medium rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50">
+                        class="px-4 py-2.5 text-sm font-medium rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors">
                         Batal
                     </button>
                     <button type="submit"
-                        class="px-4 py-2 text-sm rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 shadow-sm">
+                        class="px-5 py-2.5 text-sm rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 shadow-sm transition-colors">
                         Ya, Konfirmasi
                     </button>
                 </div>
@@ -218,29 +241,47 @@
     </div>
 
     <div id="modal-tolak-{{ $item->id }}"
+         role="dialog"
+         aria-modal="true"
          onclick="if(event.target === this) tutupModalPenarikan(this.id)"
-         class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
-        <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl border border-gray-100 overflow-hidden">
-            <form action="{{ route('admin.penarikan.tolak', $item) }}" method="POST" class="p-6 space-y-4">
+         style="backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);"
+         class="fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/50 backdrop-blur-md p-4 transition-opacity duration-200">
+        <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 overflow-hidden">
+            <form action="{{ route('admin.penarikan.tolak', $item) }}" method="POST" class="p-6 space-y-5">
                 @csrf
-                <div class="flex items-center justify-between gap-3">
-                    <h3 class="text-base font-bold text-gray-900">Tolak Permintaan Penarikan</h3>
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-gray-900 leading-snug">Tolak Permintaan Penarikan</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">{{ $item->umkm->nama_usaha ?? '-' }} — Rp {{ number_format($item->nominal, 0, ',', '.') }}</p>
+                        </div>
+                    </div>
                     <button type="button" onclick="tutupModalPenarikan('modal-tolak-{{ $item->id }}')"
-                        class="text-gray-400 hover:text-gray-600 text-lg leading-none px-1">&times;</button>
+                        aria-label="Tutup"
+                        class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors">
+                        &times;
+                    </button>
                 </div>
-                <p class="text-sm text-gray-600">{{ $item->umkm->nama_usaha ?? '-' }} — <span class="font-semibold text-gray-900">Rp {{ number_format($item->nominal, 0, ',', '.') }}</span></p>
+
                 <div>
                     <label class="text-xs font-semibold text-gray-700 block mb-1.5">Alasan Penolakan <span class="text-red-500">*</span></label>
                     <input type="text" name="catatan_admin" required placeholder="cth: Rekening tidak valid, silakan perbarui data rekening"
-                        class="w-full box-border border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-300 focus:border-red-500">
+                        class="w-full box-border border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-500">
                 </div>
-                <div class="flex gap-2.5 justify-end pt-2">
+
+                <div class="flex gap-2.5 justify-end pt-1">
                     <button type="button" onclick="tutupModalPenarikan('modal-tolak-{{ $item->id }}')"
-                        class="px-4 py-2 text-sm font-medium rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50">
+                        class="px-4 py-2.5 text-sm font-medium rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors">
                         Batal
                     </button>
                     <button type="submit"
-                        class="px-4 py-2 text-sm rounded-xl bg-red-600 text-white font-semibold hover:bg-red-700 shadow-sm">
+                        class="px-5 py-2.5 text-sm rounded-xl bg-red-600 text-white font-semibold hover:bg-red-700 shadow-sm transition-colors">
                         Tolak Request
                     </button>
                 </div>
@@ -256,14 +297,23 @@ function bukaModalPenarikan(id) {
     if (!el) return;
     el.classList.remove('hidden');
     el.classList.add('flex');
+    document.body.style.overflow = 'hidden';
 }
 function tutupModalPenarikan(id) {
     const el = document.getElementById(id);
     if (!el) return;
     el.classList.add('hidden');
     el.classList.remove('flex');
+    document.body.style.overflow = '';
 }
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+        document.querySelectorAll('[id^="modal-konfirmasi-"], [id^="modal-tolak-"]').forEach(function (el) {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        });
+        document.body.style.overflow = '';
+    }
+});
 </script>
-
-</div>
-@endsection
+@endpush
