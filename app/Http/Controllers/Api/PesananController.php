@@ -204,6 +204,14 @@ class PesananController extends Controller
                     $pesanan->waktu_diantar = now();
                 } elseif ($status === 'selesai') {
                     $pesanan->waktu_selesai = now();
+                    // COD: saat UMKM menandai pesanan selesai, uang sudah diterima di tempat.
+                    // Pastikan kedua kolom payment ditandai lunas agar dashboard omzet menghitungnya.
+                    if (in_array($pesanan->payment_status, ['cod_pending', 'bayar_di_tempat', null], true)
+                        && $pesanan->metode_pembayaran === 'cod') {
+                        $pesanan->payment_status   = 'paid';
+                        $pesanan->status_pembayaran = 'lunas';
+                        $pesanan->dibayar_pada      = now();
+                    }
                 }
 
                 if ($status === 'diterima') {
