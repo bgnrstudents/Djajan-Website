@@ -549,6 +549,146 @@
         transform: rotate(-45deg);
     }
 
+    /* Phone mockup showcase (#tentang) */
+    .dj-phone-stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .dj-phone-wrap {
+        position: relative;
+        width: 248px;
+        max-width: 100%;
+    }
+
+    @media (min-width: 640px) {
+        .dj-phone-wrap {
+            width: 272px;
+        }
+    }
+
+    .dj-phone-frame {
+        position: relative;
+        aspect-ratio: 9 / 19.2;
+        border-radius: 36px;
+        padding: 9px;
+        background: linear-gradient(145deg, #134730 0%, #0A2E1E 100%);
+        box-shadow:
+            0 28px 60px -18px rgba(10, 46, 30, 0.34),
+            0 10px 24px -10px rgba(17, 24, 39, 0.16),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+        transition: transform 0.5s var(--ease);
+    }
+
+    @media (min-width: 1024px) {
+        .dj-phone-frame {
+            transform: rotate(-1.5deg);
+        }
+
+        .dj-phone-wrap:hover .dj-phone-frame {
+            transform: rotate(0deg) translateY(-4px);
+        }
+    }
+
+    .dj-phone-screen {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 28px;
+        overflow: hidden;
+        background: #F8FAF8;
+    }
+
+    .dj-phone-notch {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 15;
+        width: 64px;
+        height: 16px;
+        border-radius: 999px;
+        background: #0B2519;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        pointer-events: none;
+    }
+
+    .dj-screen-slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        opacity: 0;
+        transform: scale(0.985);
+        transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+        pointer-events: none;
+    }
+
+    .dj-screen-slide.is-active {
+        opacity: 1;
+        transform: scale(1);
+        z-index: 2;
+    }
+
+    .dj-callout {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        border: 1px solid #E5ECE7;
+        background: rgba(255, 255, 255, 0.96);
+        padding: 0.5rem 0.875rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #1F2937;
+        box-shadow: 0 12px 28px -8px rgba(15, 98, 63, 0.16);
+        backdrop-filter: blur(8px);
+        white-space: nowrap;
+        z-index: 20;
+    }
+
+    @media (min-width: 640px) {
+        .dj-callout-top {
+            position: absolute;
+            top: 24%;
+            left: -4.25rem;
+        }
+
+        .dj-callout-bottom {
+            position: absolute;
+            bottom: 18%;
+            right: -3.75rem;
+        }
+    }
+
+    .dj-screen-tab {
+        border: 1px solid #E2E8E4;
+        background: #FFFFFF;
+        color: #4B5563;
+        border-radius: 999px;
+        padding: 0.425rem 0.95rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        transition: all 0.25s var(--ease);
+        cursor: pointer;
+    }
+
+    .dj-screen-tab:hover {
+        border-color: #0F623F;
+        color: #0F623F;
+    }
+
+    .dj-screen-tab.is-active {
+        background: #0F623F;
+        border-color: #0F623F;
+        color: #FFFFFF;
+        box-shadow: 0 8px 18px -6px rgba(15, 98, 63, 0.45);
+    }
+
     /* Fallback reduced motion: pastikan semua konten tetap kelihatan */
     @media (prefers-reduced-motion: reduce) {
 
@@ -624,129 +764,328 @@
 
 
 
-<section id="tentang" class="px-6 lg:px-8 py-20 lg:py-28 bg-white scroll-reveal ">
-    <div class="mx-auto max-w-7xl">
+@php
+    $appScreens = [
+        [
+            'key' => 'beranda',
+            'label' => 'Beranda',
+            'image' => asset('img/beranda.png'),
+            'alt' => 'Tampilan Beranda aplikasi Djajan',
+        ],
+        [
+            'key' => 'menu',
+            'label' => 'Menu',
+            'image' => asset('img/menu.png'),
+            'alt' => 'Tampilan Menu UMKM di aplikasi Djajan',
+        ],
+        [
+            'key' => 'pesanan',
+            'label' => 'Pesanan',
+            'image' => asset('img/pesanan.png'),
+            'alt' => 'Tampilan Pesanan Saya di aplikasi Djajan',
+        ],
+        [
+            'key' => 'pelacakan',
+            'label' => 'Pelacakan',
+            'image' => asset('img/pelacakan.png'),
+            'alt' => 'Tampilan Pelacakan Status Pesanan di aplikasi Djajan',
+        ],
+    ];
+    $defaultAppScreen = 'pesanan';
 
-        <div class="flex flex-col lg:flex-row gap-10 lg:gap-14 items-stretch">
+    $chatPainPoints = [
+        'Menu dan harga ditanyakan satu per satu',
+        'Jumlah dan jadwal harus dikonfirmasi berulang',
+        'Catatan pesanan tercecer di antara obrolan',
+    ];
 
+    $djajanBenefits = [
+        'Semua menu, harga, dan UMKM terlihat dalam satu tempat',
+        'Jumlah dan total langsung terhitung, tanpa salah catat',
+        'Pilih ambil sendiri atau diantar, lalu pantau statusnya',
+    ];
 
-            <div class="lg:w-[42%] flex-shrink-0 flex flex-col justify-center reveal-item">
+    $orderSteps = [
+        [
+            'number' => '1',
+            'title' => 'Pilih menu',
+            'description' => 'Jelajahi menu dari berbagai UMKM Desa Kreyongan Atas, lengkap dengan foto dan harga.',
+        ],
+        [
+            'number' => '2',
+            'title' => 'Tentukan jumlah',
+            'description' => 'Isi jumlah sesuai kebutuhan acara. Menu Pre-Order mencantumkan minimal pesanan dan waktu pengerjaan.',
+        ],
+        [
+            'number' => '3',
+            'title' => 'Ambil atau antar',
+            'description' => 'Pilih ambil sendiri atau pengantaran, sesuai opsi yang disediakan masing-masing UMKM.',
+        ],
+        [
+            'number' => '4',
+            'title' => 'Bayar dan pantau',
+            'description' => 'Selesaikan pembayaran lewat metode yang tersedia, lalu pantau status pesanan dari aplikasi.',
+        ],
+    ];
 
+    $eventUseCases = ['Arisan', 'Rapat & kantor', 'Pengajian', 'Acara keluarga', 'Syukuran'];
+@endphp
 
-                <div class="inline-flex items-center gap-2.5 mb-5 w-fit">
-                    <div class="w-7 h-7 rounded-full bg-[#0F623F] flex items-center justify-center">
-                        <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
-                    </div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F623F]">Mengapa Djajan?</span>
+<section id="tentang" class="relative overflow-hidden bg-gradient-to-b from-white via-white to-[#F7FAF8] px-6 py-20 lg:px-8 lg:py-28">
+    <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#0F623F]/[0.07] blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-7xl">
+        {{-- Blok 1: App Showcase --}}
+        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            <div class="lg:col-span-6 rv">
+                <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#DCE8E0] bg-[#F3F8F5] px-3.5 py-1.5 text-xs font-medium text-[#374151]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#0F623F]"></span>
+                    UMKM Desa Kreyongan Atas, Jember
                 </div>
 
-
-                <h2 class="font-display text-3xl md:text-4xl font-bold leading-[1.1] text-[#111827] tracking-tight mb-5 reveal-item">
-                    Platform yang Menghubungkan
-                    <span class="text-[#0F623F]">Desa</span>
-                    dengan
-                    <span class="text-[#0F623F]">Dunia.</span>
+                <h2 class="font-display text-3xl font-bold leading-[1.12] tracking-tight text-[#111827] sm:text-4xl lg:text-[2.75rem]">
+                    Pesan makanan<br>
+                    untuk acara, <span class="text-[#0F623F]">tanpa<br class="hidden sm:inline"> chat berulang-ulang.</span>
                 </h2>
 
-
-                <p class="text-ms md:text-base text-[#6B7280] leading-relaxed mb-8 max-w-sm reveal-item">
-                    Tiga alasan mengapa Djajan menjadi pilihan tepat untuk mendukung UMKM lokal Desa Kreyongan Atas.
+                <p class="mt-5 max-w-lg text-base leading-relaxed text-[#6B7280]">
+                    Arisan, rapat, pengajian, atau acara keluarga: pilih menu dari UMKM desa, tentukan jumlahnya, lalu pesan lewat Djajan. Bisa diambil sendiri atau diantar.
                 </p>
 
-
-                <div class="flex flex-wrap items-center gap-4 reveal-item">
-                    <a href="#umkm" class="group inline-flex items-center gap-2.5 rounded-full bg-[#0F623F] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0A4A2F] transition-all duration-300 shadow-lg shadow-[#0F623F]/20">
-                        Jelajahi UMKM
-                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="mt-7 flex flex-wrap items-center gap-3">
+                    <a href="#produk" class="group inline-flex items-center gap-2.5 rounded-full bg-[#0F623F] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0F623F]/20 transition-all duration-300 hover:bg-[#0A4A2F]">
+                        Lihat Menu
+                        <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                         </svg>
                     </a>
-                    <a href="#tentang" class="inline-flex items-center gap-2 text-sm font-semibold text-[#111827] hover:text-[#0F623F] transition-colors">
-                        Pelajari Lebih Lanjut
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
+                    <a href="#cara-pesan" class="inline-flex items-center justify-center rounded-full border border-[#D5DDD8] bg-white px-6 py-3 text-sm font-semibold text-[#111827] transition-colors hover:border-[#0F623F] hover:text-[#0F623F]">
+                        Lihat Cara Pesan
                     </a>
                 </div>
 
+                <div class="mt-9 flex items-center gap-10 border-t border-gray-200/80 pt-6">
+                    <div>
+                        <p class="font-display text-2xl font-bold text-[#111827]" data-count="{{ $totalUmkm }}">{{ $totalUmkm }}</p>
+                        <p class="text-xs font-medium text-[#6B7280]">UMKM mitra</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl font-bold text-[#111827]" data-count="{{ $totalProducts }}">{{ $totalProducts }}</p>
+                        <p class="text-xs font-medium text-[#6B7280]">menu tersedia</p>
+                    </div>
+                </div>
             </div>
 
-
-            <div class="lg:flex-1 grid grid-cols-1 sm:grid-cols-3 gap-4">
-
-
-                <div class="group relative min-h-[280px] sm:min-h-[380px] overflow-hidden rounded-2xl">
-                    <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&q=80"
-                        alt="Kualitas Terjamin"
-                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-
-                    <div class="absolute inset-0 p-5 flex flex-col justify-end">
-                        <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center mb-3 shadow-lg">
-                            <svg class="w-4 h-4 text-[#0F623F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                            </svg>
+            <div class="lg:col-span-6 rv">
+                <div class="dj-phone-stage">
+                    <div class="dj-phone-wrap">
+                        <div class="dj-phone-frame">
+                            <div class="dj-phone-notch" aria-hidden="true"></div>
+                            <div class="dj-phone-screen" id="dj-app-screen">
+                                @foreach($appScreens as $screen)
+                                    <img
+                                        src="{{ $screen['image'] }}"
+                                        alt="{{ $screen['alt'] }}"
+                                        data-screen-img="{{ $screen['key'] }}"
+                                        class="dj-screen-slide {{ $screen['key'] === $defaultAppScreen ? 'is-active' : '' }}"
+                                        loading="lazy">
+                                @endforeach
+                            </div>
                         </div>
 
-                        <h3 class="font-display text-base font-bold text-white mb-1.5">
-                            Kualitas Terjamin
-                        </h3>
-                        <p class="text-white/75 text-xs leading-relaxed">
-                            Produk lokal dengan standar kualitas yang diawasi langsung oleh komunitas desa.
-                        </p>
-                    </div>
-                </div>
-
-
-                <div class="group relative min-h-[280px] sm:min-h-[380px] overflow-hidden rounded-2xl">
-                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80"
-                        alt="Harga Transparan"
-                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-
-                    <div class="absolute inset-0 p-5 flex flex-col justify-end">
-                        <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center mb-3 shadow-lg">
-                            <svg class="w-4 h-4 text-[#0F623F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
+                        <div class="dj-callout dj-callout-top hidden sm:inline-flex" aria-hidden="true">
+                            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#EAF5EE] text-[#0F623F]">
+                                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                                </svg>
+                            </span>
+                            Jumlah banyak, sekali pesan
                         </div>
 
-                        <h3 class="font-display text-base font-bold text-white mb-1.5">
-                            Harga Transparan
-                        </h3>
-                        <p class="text-white/75 text-xs leading-relaxed">
-                            Tanpa biaya tersembunyi. Keuntungan kembali langsung kepada masyarakat desa.
-                        </p>
-                    </div>
-                </div>
-
-
-                <div class="group relative min-h-[280px] sm:min-h-[380px] overflow-hidden rounded-2xl">
-                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&q=80"
-                        alt="Ekonomi Lokal"
-                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-
-                    <div class="absolute inset-0 p-5 flex flex-col justify-end">
-                        <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center mb-3 shadow-lg">
-                            <svg class="w-4 h-4 text-[#0F623F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
+                        <div class="dj-callout dj-callout-bottom hidden sm:inline-flex" aria-hidden="true">
+                            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#EAF5EE] text-[#0F623F]">
+                                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                                </svg>
+                            </span>
+                            Ambil sendiri atau diantar
                         </div>
-
-                        <h3 class="font-display text-base font-bold text-white mb-1.5">
-                            Ekonomi Lokal
-                        </h3>
-                        <p class="text-white/75 text-xs leading-relaxed">
-                            Setiap pembelian memberdayakan pengrajin dan petani lokal Desa Kreyongan Atas.
-                        </p>
                     </div>
-                </div>
 
+                    <div class="mt-4 flex flex-wrap justify-center gap-2 sm:hidden">
+                        <span class="dj-callout">Jumlah banyak, sekali pesan</span>
+                        <span class="dj-callout">Ambil sendiri atau diantar</span>
+                    </div>
+
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Pratinjau layar aplikasi Djajan">
+                        @foreach($appScreens as $screen)
+                            <button
+                                type="button"
+                                role="tab"
+                                aria-selected="{{ $screen['key'] === $defaultAppScreen ? 'true' : 'false' }}"
+                                data-screen-tab="{{ $screen['key'] }}"
+                                class="dj-screen-tab {{ $screen['key'] === $defaultAppScreen ? 'is-active' : '' }}">
+                                {{ $screen['label'] }}
+                            </button>
+                        @endforeach
+                    </div>
+                    <p class="mt-2.5 text-center text-xs text-[#6B7280]">Tampilan asli aplikasi Djajan</p>
+                </div>
+            </div>
+        </div>
+
+        {{-- Blok 2: Perbandingan Chat Biasa vs Djajan --}}
+        <div class="mt-24 border-t border-gray-200/80 pt-16 lg:mt-28 lg:pt-20">
+            <div class="max-w-2xl rv">
+                <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F623F]">Mengapa Djajan</span>
+                <h3 class="mt-2.5 font-display text-3xl font-bold leading-[1.14] tracking-tight text-[#111827] sm:text-4xl">
+                    Pesan dalam jumlah banyak,<br>
+                    <span class="text-[#0F623F]">tanpa tanya satu per satu.</span>
+                </h3>
+                <p class="mt-4 text-sm leading-relaxed text-[#6B7280] sm:text-base">
+                    Butuh 100 roti sus untuk arisan atau nasi kotak untuk rapat? Lewat chat biasa, Anda harus bertanya menu, harga, dan jumlah berulang kali. Di Djajan semuanya terlihat jelas dalam satu pesanan.
+                </p>
             </div>
 
+            <div class="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
+                {{-- Card Kiri: Lewat chat biasa --}}
+                <div class="flex flex-col justify-between rounded-3xl border border-gray-200 bg-[#F9FAFB] p-6 sm:p-8 rv">
+                    <div>
+                        <span class="inline-flex items-center rounded-full bg-gray-200/80 px-3.5 py-1 text-xs font-semibold text-[#374151]">
+                            Lewat chat biasa
+                        </span>
+
+                        <div class="mt-6 space-y-2.5 text-[13px]">
+                            <div class="flex justify-end">
+                                <div class="max-w-[82%] rounded-2xl rounded-tr-sm bg-[#DCF8C6] px-3.5 py-2 text-[#1F2937] shadow-xs">
+                                    Kak, roti sus masih ada?
+                                </div>
+                            </div>
+                            <div class="flex justify-start">
+                                <div class="max-w-[82%] rounded-2xl rounded-tl-sm border border-gray-200/80 bg-white px-3.5 py-2 text-[#374151]">
+                                    Ada kak, mau berapa?
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <div class="max-w-[82%] rounded-2xl rounded-tr-sm bg-[#DCF8C6] px-3.5 py-2 text-[#1F2937] shadow-xs">
+                                    Kalau 100 pcs harganya berapa?
+                                </div>
+                            </div>
+                            <div class="flex justify-start">
+                                <div class="max-w-[82%] rounded-2xl rounded-tl-sm border border-gray-200/80 bg-white px-3.5 py-2 text-[#374151]">
+                                    Sebentar ya, saya cek dulu
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <div class="max-w-[82%] rounded-2xl rounded-tr-sm bg-[#DCF8C6] px-3.5 py-2 text-[#1F2937] shadow-xs">
+                                    Bisa diantar ke rumah hari Jumat?
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="mt-7 space-y-2.5 border-t border-gray-200/80 pt-5 text-sm text-[#4B5563]">
+                        @foreach($chatPainPoints as $point)
+                            <li class="flex items-start gap-2.5">
+                                <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-gray-300 text-gray-500">
+                                    <svg class="h-2.5 w-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </span>
+                                <span>{{ $point }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                {{-- Card Kanan: Lewat Djajan --}}
+                <div class="flex flex-col justify-between rounded-3xl border border-[#C6DFCF] bg-[#F2F9F4] p-6 sm:p-8 rv">
+                    <div>
+                        <span class="inline-flex items-center rounded-full bg-[#0F623F] px-3.5 py-1 text-xs font-semibold text-white">
+                            Lewat Djajan
+                        </span>
+
+                        <div class="mt-6 rounded-2xl border border-dashed border-[#B7D6C2] bg-white p-5">
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex items-center justify-between gap-4">
+                                    <span class="text-[#374151]">Roti Sus Isi Vla &times; 100</span>
+                                    <span class="font-semibold text-[#111827]">Rp 250.000</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-4">
+                                    <span class="text-[#374151]">Lemper Ayam &times; 50</span>
+                                    <span class="font-semibold text-[#111827]">Rp 200.000</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-4">
+                                    <span class="text-[#374151]">Kopi Susu Gula Aren &times; 30</span>
+                                    <span class="font-semibold text-[#111827]">Rp 540.000</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-4">
+                                    <span class="text-[#6B7280]">Pengantaran</span>
+                                    <span class="font-semibold text-[#111827]">Ke lokasi acara</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 flex items-center justify-between border-t border-dashed border-[#D3E4D9] pt-3.5 text-sm">
+                                <span class="font-bold text-[#111827]">Total</span>
+                                <span class="font-display text-base font-bold text-[#0F623F]">Rp 990.000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="mt-7 space-y-2.5 pt-5 text-sm text-[#1F2937]">
+                        @foreach($djajanBenefits as $benefit)
+                            <li class="flex items-start gap-2.5">
+                                <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[#0F623F]/40 bg-white text-[#0F623F]">
+                                    <svg class="h-2.5 w-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </span>
+                                <span>{{ $benefit }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        {{-- Blok 3: 4 Langkah Cara Pesan & Cocok Untuk --}}
+        <div id="cara-pesan" class="mt-20 lg:mt-24">
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach($orderSteps as $step)
+                    <div class="rounded-2xl border border-gray-200/90 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#B7D6C2] hover:shadow-md rv">
+                        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0F623F] text-xs font-bold text-white">
+                            {{ $step['number'] }}
+                        </span>
+                        <h4 class="mt-4 font-display text-base font-bold text-[#111827]">
+                            {{ $step['title'] }}
+                        </h4>
+                        <p class="mt-2 text-xs leading-relaxed text-[#6B7280] sm:text-[13px]">
+                            {{ $step['description'] }}
+                        </p>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="mt-10 flex flex-wrap items-center gap-2.5 rv">
+                <span class="mr-1 text-xs font-bold text-[#111827]">Cocok untuk</span>
+                @foreach($eventUseCases as $useCase)
+                    <span class="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-medium text-[#4B5563]">
+                        {{ $useCase }}
+                    </span>
+                @endforeach
+            </div>
+
+            <div class="mt-7 flex flex-wrap items-center gap-3 rv">
+                <a href="#produk" class="group inline-flex items-center gap-2.5 rounded-full bg-[#0F623F] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0F623F]/20 transition-all duration-300 hover:bg-[#0A4A2F]">
+                    Lihat Menu
+                    <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+                <a href="#cta" class="inline-flex items-center justify-center rounded-full border border-[#D5DDD8] bg-white px-6 py-3 text-sm font-semibold text-[#111827] transition-colors hover:border-[#0F623F] hover:text-[#0F623F]">
+                    Pesan lewat aplikasi
+                </a>
+            </div>
         </div>
     </div>
 </section>
@@ -1613,6 +1952,35 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
                     if (window.ScrollTrigger) ScrollTrigger.refresh();
                 });
             }
+        }
+
+        /* Pratinjau layar aplikasi interaktif (#tentang) */
+        const appScreenTabs = [...document.querySelectorAll('[data-screen-tab]')];
+        const appScreenImgs = [...document.querySelectorAll('[data-screen-img]')];
+        if (appScreenTabs.length && appScreenImgs.length) {
+            const setAppScreen = (key) => {
+                appScreenTabs.forEach((tab) => {
+                    const active = tab.dataset.screenTab === key;
+                    tab.classList.toggle('is-active', active);
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                appScreenImgs.forEach((img) => {
+                    img.classList.toggle('is-active', img.dataset.screenImg === key);
+                });
+            };
+
+            appScreenTabs.forEach((tab, idx) => {
+                tab.addEventListener('click', () => setAppScreen(tab.dataset.screenTab));
+                tab.addEventListener('keydown', (e) => {
+                    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                    e.preventDefault();
+                    const nextIdx = e.key === 'ArrowRight'
+                        ? (idx + 1) % appScreenTabs.length
+                        : (idx - 1 + appScreenTabs.length) % appScreenTabs.length;
+                    appScreenTabs[nextIdx].focus();
+                    setAppScreen(appScreenTabs[nextIdx].dataset.screenTab);
+                });
+            });
         }
 
         /* Glow kartu UMKM ngikutin kursor */

@@ -141,50 +141,10 @@
         });
 
         /* =====================================================
-           02 · MENGAPA DJAJAN
+           02 · MENGAPA DJAJAN (id="tentang")
+           Elemen di #tentang menggunakan .rv (ScrollTrigger.batch)
+           dan [data-count] untuk angka statistik DB.
         ===================================================== */
-        const leftCol = gsap.utils.toArray('#tentang .flex-col.justify-center > *');
-        if (leftCol.length) {
-          gsap.from(leftCol, {
-            y: 36,
-            opacity: 0,
-            duration: 1,
-            ease: EASE,
-            stagger: 0.1,
-            clearProps: 'transform,opacity',
-            scrollTrigger: { trigger: '#tentang', start: 'top 70%', once: true },
-          });
-        }
-
-        const whyCards = gsap.utils.toArray('#tentang .group');
-        if (whyCards.length) {
-          const tl = gsap.timeline({
-            scrollTrigger: { trigger: whyCards[0].parentElement, start: 'top 80%', once: true },
-          });
-          tl.from(whyCards, {
-            y: 70,
-            opacity: 0,
-            scale: 0.96,
-            duration: 1.1,
-            ease: EASE,
-            stagger: 0.15,
-            clearProps: 'transform,opacity',
-          });
-          whyCards.forEach((card, i) => {
-            tl.from(
-              card.querySelectorAll('.p-5 > *'),
-              {
-                y: 16,
-                opacity: 0,
-                duration: 0.7,
-                ease: EASE,
-                stagger: 0.07,
-                clearProps: 'transform,opacity',
-              },
-              0.35 + i * 0.15
-            );
-          });
-        }
 
         /* =====================================================
            03 · TENTANG (id="about")
