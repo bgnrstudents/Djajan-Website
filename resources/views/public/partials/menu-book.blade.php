@@ -150,14 +150,14 @@
                         </div>
 
 
-@php $tocPerPage = 8; $tocPages = $bookChapters->chunk($tocPerPage); @endphp
+@php $tocPerPage = 8; $tocPages = $bookChapters->chunk($tocPerPage); $tocTotal = $tocPages->count(); @endphp
                         @foreach($tocPages as $tocIndex => $tocChunk)
                         <div class="mb-page">
                             <div class="mb-paper">
                                 <div class="mb-head"><span class="mb-cat">Djajan</span></div>
-                                <h3 class="mb-h2">Daftar Isi@if($tocPages->count() > 1) <span style="font-size:.5em;opacity:.5">({{ $tocIndex + 1 }}/{{ $tocPages->count() }})</span>@endif</h3>
+                                <h3 class="mb-h2">Daftar Isi@if($tocTotal > 1) <span style="font-size:.5em;opacity:.45;font-family:Inter,sans-serif;font-weight:500"> {{ $tocIndex + 1 }}/{{ $tocTotal }}</span>@endif</h3>
                                 <p class="mb-lead">Pilih UMKM untuk langsung menuju halamannya.</p>
-                                <ul class="mb-toc" id="mb-toc-list{{ $tocIndex > 0 ? '-'.$tocIndex : '' }}">
+                                <ul class="mb-toc">
                                     @foreach($tocChunk as $ch)
                                     <li>
                                         <button type="button" data-goto-chapter="{{ $ch['slug'] }}">
