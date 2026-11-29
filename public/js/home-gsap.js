@@ -32,7 +32,6 @@
       (ctx) => {
         const { reduce, desktop } = ctx.conditions;
 
-        /* ---------- Count-up (selalu jalan, versi reduce = langsung final) ---------- */
         gsap.utils.toArray('[data-count]').forEach((el) => {
           const end = parseInt(el.dataset.count, 10) || 0;
           if (reduce || end === 0) {
@@ -54,7 +53,6 @@
           });
         });
 
-        /* ---------- Reduced motion: tampilkan semuanya, selesai ---------- */
         if (reduce) {
           gsap.set('.rv', { opacity: 1 });
           gsap.set('.mask > span', { autoAlpha: 1 });

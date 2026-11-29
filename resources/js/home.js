@@ -22,7 +22,6 @@ function initHome() {
     (ctx) => {
       const { reduce, desktop } = ctx.conditions;
 
-      /* ---------- Count-up (selalu jalan, versi reduce = langsung final) ---------- */
       gsap.utils.toArray('[data-count]').forEach((el) => {
         const end = parseInt(el.dataset.count, 10) || 0;
         if (reduce || end === 0) { el.textContent = end; return; }
@@ -39,14 +38,12 @@ function initHome() {
         });
       });
 
-      /* ---------- Reduced motion: tampilkan semuanya, selesai ---------- */
       if (reduce) {
         gsap.set('.rv', { opacity: 1 });
         gsap.set('.mask > span', { autoAlpha: 1 });
         return;
       }
 
-      /* =====================================================
          01 · HERO
       ===================================================== */
       const slides = gsap.utils.toArray('#home .slide-bg');
@@ -85,7 +82,6 @@ function initHome() {
         scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true },
       });
 
-      /* =====================================================
          GENERIC · .rv (fade-up berurutan per batch)
       ===================================================== */
       ScrollTrigger.batch('.rv', {
@@ -113,7 +109,6 @@ function initHome() {
         );
       });
 
-      /* =====================================================
          02 · MENGAPA DJAJAN
       ===================================================== */
       const leftCol = gsap.utils.toArray('#tentang .flex-col.justify-center > *');
@@ -139,7 +134,6 @@ function initHome() {
         });
       }
 
-      /* =====================================================
          03 · TENTANG (butuh id="about" di section)
       ===================================================== */
       const photo = document.querySelector('#about [style*="aspect-ratio"]');
@@ -173,7 +167,6 @@ function initHome() {
           }, '-=0.6');
       }
 
-      /* =====================================================
          04 · PRODUK
       ===================================================== */
       const pframe = document.querySelector('.pview-frame');
@@ -200,7 +193,6 @@ function initHome() {
         );
       });
 
-      /* =====================================================
          05 · UMKM · parallax gambar (desktop)
       ===================================================== */
       if (desktop) {
@@ -216,7 +208,6 @@ function initHome() {
         });
       }
 
-      /* =====================================================
          06 · CTA (butuh id="cta" di section)
       ===================================================== */
       if (document.getElementById('cta')) {
@@ -234,7 +225,6 @@ function initHome() {
         });
       }
 
-      /* =====================================================
          MODAL · dipanggil dari open()
       ===================================================== */
       window.djajanModalIn = () => {
@@ -246,7 +236,6 @@ function initHome() {
         gsap.fromTo('#detail-modal .dm-media img', { scale: 1.15 }, { scale: 1, duration: 1.2, ease: EASE, clearProps: 'transform' });
       };
 
-      /* =====================================================
          SMOOTH ANCHOR SCROLL
       ===================================================== */
       const onAnchor = (e) => {

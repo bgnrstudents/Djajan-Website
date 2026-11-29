@@ -4,7 +4,7 @@
 
 @section('content')
 
-<!-- BREADCRUMB -->
+
 <nav class="mb-4">
     <ol class="flex items-center gap-2 text-sm">
         <li><a href="{{ route('admin.dashboard') }}" class="text-gray-500 hover:text-djajan-primary transition-colors">Dashboard</a></li>
@@ -15,7 +15,7 @@
     </ol>
 </nav>
 
-<!-- PAGE HEADER -->
+
 <div class="mb-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -47,12 +47,12 @@
 
 <div class="space-y-6">
 
-    {{-- Alert --}}
+
     @if(session('success'))
     <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800">{{ session('success') }}</div>
     @endif
 
-    {{-- PANEL SETUJUI / TOLAK -- hanya untuk yang masih pending --}}
+
     @if(in_array($umkm->status_verifikasi, ['pending', 'menunggu'], true))
     <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
         <h2 class="text-sm font-semibold text-amber-900 mb-1">Pendaftaran Menunggu Peninjauan</h2>
@@ -74,7 +74,7 @@
     </div>
     @endif
 
-    <!-- INFORMASI UTAMA HERO CARD -->
+
     <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-3">
             <div class="bg-gray-50 border-b lg:border-b-0 lg:border-r border-gray-200 p-6 flex items-center justify-center">
@@ -126,7 +126,7 @@
         </div>
     </div>
 
-    <!-- KONTAK & PENGATURAN USAHA -->
+
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
             <div class="px-6 py-4 border-b border-gray-100">
@@ -193,7 +193,7 @@
     </div>
     @endif
 
-    <!-- DAFTAR PRODUK CARD -->
+
     <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
         <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
             <div>

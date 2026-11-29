@@ -4,7 +4,7 @@
 
 <div class="space-y-6">
 
-    {{-- Breadcrumb --}}
+
     <div class="flex items-center gap-2 text-sm text-gray-500">
         <a
             href="{{ route('admin.products.index') }}"
@@ -21,7 +21,7 @@
     </div>
 
 
-    {{-- Header --}}
+
     <div>
         <p class="text-sm text-gray-500">
             Manajemen Data
@@ -37,7 +37,7 @@
     </div>
 
 
-    {{-- Validation Error --}}
+
     @if($errors->any())
 
         <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3">
@@ -57,7 +57,7 @@
     @endif
 
 
-    {{-- Form --}}
+
     <form
         action="{{ route('admin.products.storeStandalone') }}"
         method="POST"
@@ -68,7 +68,7 @@
         @csrf
 
 
-        {{-- Informasi Produk --}}
+
         <div class="rounded-xl border border-gray-200 bg-white p-6">
 
             <div class="mb-6">
@@ -84,7 +84,7 @@
 
             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
 
-                {{-- UMKM --}}
+
                 <div class="md:col-span-2">
 
                     <label
@@ -127,7 +127,7 @@
                 </div>
 
 
-                {{-- Nama Produk --}}
+
                 <div>
 
                     <label
@@ -156,7 +156,7 @@
                 </div>
 
 
-                {{-- Kategori --}}
+
                 <div>
 
                     <label
@@ -191,7 +191,7 @@
                 </div>
 
 
-                {{-- Harga --}}
+
                 <div>
 
                     <label
@@ -230,7 +230,7 @@
                 </div>
 
 
-                {{-- Mode Penjualan --}}
+
                 <div>
 
                     <label
@@ -257,7 +257,7 @@
 
                 </div>
 
-                {{-- Stok --}}
+
                 <div>
                     <label for="stok" class="mb-1.5 block text-sm font-medium text-gray-700">Stok</label>
                     <input type="number" id="stok" name="stok" value="{{ old('stok', 0) }}" min="0"
@@ -265,7 +265,7 @@
                     @error('stok')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                 </div>
 
-                {{-- Min Order PO --}}
+
                 <div>
                     <label for="min_order_po" class="mb-1.5 block text-sm font-medium text-gray-700">Minimal Pesanan (PO)</label>
                     <input type="number" id="min_order_po" name="min_order_po" value="{{ old('min_order_po', 0) }}" min="0"
@@ -273,7 +273,7 @@
                     @error('min_order_po')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                 </div>
 
-                {{-- Waktu Masak PO --}}
+
                 <div>
                     <label for="waktu_masak_po" class="mb-1.5 block text-sm font-medium text-gray-700">Waktu Masak (PO)</label>
                     <input type="text" id="waktu_masak_po" name="waktu_masak_po" value="{{ old('waktu_masak_po', 'H-2 Hari') }}" maxlength="30"
@@ -281,7 +281,7 @@
                     @error('waktu_masak_po')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                 </div>
 
-                {{-- Tersedia --}}
+
                 <div class="md:col-span-2">
                     <label class="flex items-start gap-3 rounded-lg border border-gray-300 p-3.5 cursor-pointer hover:bg-gray-50">
                         <input type="checkbox" name="status_ketersediaan" value="1" {{ old('status_ketersediaan', true) ? 'checked' : '' }} class="mt-0.5 w-4 h-4 text-[#0F623F] border-gray-300 rounded focus:ring-[#0F623F]">
@@ -290,7 +290,7 @@
                 </div>
 
 
-                {{-- Deskripsi --}}
+
                 <div class="md:col-span-2">
 
                     <label
@@ -321,7 +321,7 @@
         </div>
 
 
-        {{-- Gambar --}}
+
         <div class="rounded-xl border border-gray-200 bg-white p-6">
 
             <div class="mb-6">
@@ -353,7 +353,7 @@
         </div>
 
 
-        {{-- Action --}}
+
         <div class="flex items-center justify-end gap-3">
 
             <a

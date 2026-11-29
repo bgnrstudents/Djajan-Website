@@ -11,7 +11,6 @@ use App\Http\Controllers\Api\KategoriController;
 use App\Http\Controllers\Api\KatalogController;
 use Illuminate\Support\Facades\Route;
 
-// publik
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/register', [RegisterController::class, 'register']);
 Route::post('/pelanggan/register', [PelangganAuthController::class, 'register']);
@@ -26,7 +25,6 @@ Route::get('/katalog', [KatalogController::class, 'index']);
 Route::get('/umkm/ulasan', [\App\Http\Controllers\Api\UlasanController::class, 'umkmReviews']);
 Route::get('/umkm_ulasan', [\App\Http\Controllers\Api\UlasanController::class, 'umkmReviews']);
 
-// rute token Sanctum
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->middleware('role:umkm');
     Route::post('/pelanggan/logout', [PelangganAuthController::class, 'logout'])->middleware('role:pelanggan');

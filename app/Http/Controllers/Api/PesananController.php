@@ -30,13 +30,11 @@ class PesananController extends Controller
     {
         $idUmkm = (int) $request->user()->id_umkm;
 
-        // Auto-cancel lazy check untuk pesanan yang melewati batas konfirmasi
+        // Sinkronkan kedaluwarsa konfirmasi dan pembayaran sebelum memuat pesanan.
         app(OrderCancellationService::class)->cancelExpiredOrders();
 
-        // Auto-complete lazy check untuk pesanan diantar yang melewati 24 jam
         Artisan::call('pesanan:auto-complete');
 
-        // Auto-sync hingga 5 pesanan Midtrans pending terbaru milik UMKM ini
         $pendingOrders = Pesanan::where('id_umkm', $idUmkm)
             ->whereIn('metode_pembayaran', ['qris', 'midtrans'])
             ->where(function ($q) {

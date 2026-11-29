@@ -6,7 +6,7 @@
 
 <div class="mx-auto max-w-7xl space-y-6 pb-10">
 
-<!-- PAGE HEADER -->
+
 <x-admin.page-hero
     badge="Direktori Mitra"
     title="Data UMKM"
@@ -25,7 +25,7 @@
     </x-slot:right>
 </x-admin.page-hero>
 
-<!-- STATUS TABS -->
+
 <div class="flex flex-wrap gap-2">
     @php
         $tabs = [
@@ -47,10 +47,10 @@
     @endforeach
 </div>
 
-<!-- UMKM TABLE CONTAINER -->
+
 <div class="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
 
-    {{-- Success / Info Alert --}}
+
     @if(session('success'))
     <div class="p-4 border-b border-gray-100 bg-emerald-50/60">
         <p class="text-sm font-medium text-emerald-800">{{ session('success') }}</p>
@@ -192,7 +192,7 @@
         </table>
     </div>
 
-    <!-- PAGINATION -->
+
     @if($umkms->hasPages())
     <div class="px-5 py-4 border-t border-gray-200 bg-gray-50/50 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="text-sm text-gray-500">

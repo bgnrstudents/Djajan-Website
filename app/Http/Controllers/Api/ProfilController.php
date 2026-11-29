@@ -96,8 +96,7 @@ class ProfilController extends Controller
             $umkm->no_telp_usaha = $nomorNormal;
         }
 
-        // Nama usaha / nomor WhatsApp tidak boleh sama dengan akun UMKM lain.
-        // Hanya dicek kalau nilainya benar-benar berubah dari yang tersimpan.
+        // Cek duplikasi identitas hanya saat nama atau nomor berubah.
         $namaBerubah  = $request->has('nama_usaha')
             && ValidasiUmkm::normalisasiNama((string) $umkm->nama_usaha) !== ValidasiUmkm::normalisasiNama((string) $umkm->getOriginal('nama_usaha'));
         $nomorBerubah = $request->has('no_telp_usaha')

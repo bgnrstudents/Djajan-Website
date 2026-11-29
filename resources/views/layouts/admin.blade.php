@@ -61,19 +61,19 @@
 
     <div class="flex h-screen overflow-hidden" x-data="{ sidebarOpen: false }">
 
-        {{-- Backdrop for Mobile Sidebar --}}
+
         <div
             id="sidebar-backdrop"
             class="fixed inset-0 bg-gray-900/50 z-40 lg:hidden hidden transition-opacity"
             aria-hidden="true"
             onclick="toggleSidebar(false)"></div>
 
-        {{-- Sidebar Admin --}}
+
         <aside
             id="sidebar-container"
             aria-label="Navigasi Admin"
             class="fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 flex flex-col flex-shrink-0 transition-transform duration-200 ease-in-out -translate-x-full lg:translate-x-0 h-screen">
-            {{-- Brand Header --}}
+
             <div class="sidebar-brand-header h-16 flex items-center justify-between gap-2 px-3 border-b border-gray-200 bg-white flex-shrink-0">
                 <a href="{{ route('admin.dashboard') }}" class="sidebar-brand-link flex min-w-0 items-center gap-2.5" aria-label="Dashboard Djajan">
                     <img src="{{ asset('logo_djajan.png') }}" alt="" class="sidebar-logo-full w-8 h-8 object-contain">
@@ -102,13 +102,13 @@
                 </button>
             </div>
 
-            {{-- Navigation Items --}}
+
             <nav class="flex-1 overflow-y-auto py-5 px-3">
-                {{-- MENU Section --}}
+
                 <div class="mb-6">
                     <p class="sidebar-section-label px-3 mb-2 text-[11px] font-semibold text-gray-400 uppercase tracking-wider font-heading">Menu Utama</p>
                     <ul class="space-y-1">
-                        {{-- Dashboard --}}
+
                         <li>
                             <a href="{{ route('admin.dashboard') }}" aria-label="Dashboard" title="Dashboard" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-djajan-primary text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -121,7 +121,7 @@
                             </a>
                         </li>
 
-                        {{-- Verifikasi UMKM --}}
+
                         <li>
                             <a href="{{ route('admin.umkm.verifikasi') }}" aria-label="Verifikasi Pendaftaran" title="Verifikasi Pendaftaran" @if(request()->routeIs('admin.umkm.verifikasi')) aria-current="page" @endif class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.umkm.verifikasi') ? 'bg-djajan-primary text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -132,7 +132,7 @@
                             </a>
                         </li>
 
-                        {{-- Data UMKM --}}
+
                         <li>
                             <a href="{{ route('admin.umkm.index') }}" aria-label="Data UMKM" title="Data UMKM" @if(request()->routeIs('admin.umkm.index') || request()->routeIs('admin.umkm.show')) aria-current="page" @endif class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.umkm.index') || request()->routeIs('admin.umkm.show') ? 'bg-djajan-primary text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -143,7 +143,7 @@
                             </a>
                         </li>
 
-                        {{-- Data Produk --}}
+
                         <li>
                             <a href="{{ route('admin.products.index') }}" aria-label="Data Produk" title="Data Produk" @if(request()->routeIs('admin.products.*')) aria-current="page" @endif class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.products.*') ? 'bg-djajan-primary text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -160,7 +160,7 @@
                     </ul>
                 </div>
 
-                {{-- GENERAL Section --}}
+
                 <div>
                     <ul class="space-y-1">
                         <li>
@@ -193,7 +193,7 @@
                 </div>
             </nav>
 
-            {{-- Bottom Card: Info Desa --}}
+
             <div id="sidebar-footer" class="p-3 flex-shrink-0">
                 <div class="bg-djajan-primary rounded-xl p-4 text-white relative overflow-hidden shadow-sm">
                     <div class="absolute top-0 right-0 w-20 h-20 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
@@ -220,12 +220,12 @@
             </div>
         </aside>
 
-        {{-- MAIN WRAPPER (Topbar + Content) --}}
+
         <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
-            {{-- Global Topbar Header --}}
+
             <header id="admin-topbar" class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-6 flex-shrink-0 z-10">
                 <div class="flex items-center gap-4 flex-1">
-                    {{-- Mobile Hamburger --}}
+
                     <button id="mobile-sidebar-toggle" type="button" onclick="toggleSidebar(true)" class="lg:hidden p-2 -ml-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors" aria-label="Buka menu" aria-controls="sidebar-container" aria-expanded="false">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -234,7 +234,7 @@
                         </svg>
                     </button>
 
-                    {{-- Search Bar Global --}}
+
                     <div class="hidden md:flex items-center flex-1 max-w-md">
                         <div class="flex items-center gap-2.5 w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus-within:bg-white focus-within:ring-2 focus-within:ring-djajan-primary/20 focus-within:border-djajan-primary transition-colors">
                             <svg class="shrink-0 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -246,7 +246,7 @@
                     </div>
                 </div>
 
-                {{-- Right Actions --}}
+
                 <div class="flex items-center gap-3">
                     <button
                         id="admin-theme-toggle"
@@ -314,7 +314,7 @@
                 </div>
             </header>
 
-            {{-- Scrollable Main Area --}}
+
             <main class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 bg-djajan-light">
                 @yield('content')
             </main>

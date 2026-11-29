@@ -4,7 +4,7 @@
 
 <div class="mx-auto max-w-7xl space-y-6 pb-10">
 
-    {{-- Header --}}
+
     <x-admin.page-hero
         badge="Manajemen Data"
         title="Data Produk"
@@ -25,7 +25,7 @@
     </x-admin.page-hero>
 
 
-    {{-- Success Message --}}
+
     @if(session('success'))
     <div class="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
         {{ session('success') }}
@@ -33,7 +33,7 @@
     @endif
 
 
-    {{-- Search & Filter --}}
+
     <div class="rounded-2xl border border-gray-200 bg-white p-5">
 
         <form
@@ -41,7 +41,7 @@
             action="{{ route('admin.products.index') }}"
             class="grid grid-cols-1 gap-4 md:grid-cols-4">
 
-            {{-- Search --}}
+
             <div class="md:col-span-2">
                 <label class="mb-1.5 block text-sm font-medium text-gray-700">
                     Cari Produk
@@ -56,7 +56,7 @@
             </div>
 
 
-            {{-- UMKM --}}
+
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-gray-700">
                     UMKM
@@ -78,7 +78,7 @@
             </div>
 
 
-            {{-- Status --}}
+
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-gray-700">
                     Status
@@ -104,7 +104,7 @@
             </div>
 
 
-            {{-- Buttons --}}
+
             <div class="md:col-span-4 flex gap-2">
                 <button
                     type="submit"
@@ -124,7 +124,7 @@
     </div>
 
 
-    {{-- Table --}}
+
     <div class="overflow-hidden rounded-xl border border-gray-200 bg-white">
 
         <div class="overflow-x-auto">
@@ -175,7 +175,7 @@
                         </td>
 
 
-                        {{-- Product --}}
+
                         <td class="px-5 py-4">
 
                             <div class="flex items-center gap-3">
@@ -210,25 +210,25 @@
                         </td>
 
 
-                        {{-- UMKM --}}
+
                         <td class="px-5 py-4 text-gray-700">
                             {{ $product->umkm->nama_usaha ?? '-' }}
                         </td>
 
 
-                        {{-- Category --}}
+
                         <td class="px-5 py-4 text-gray-700">
                             {{ $product->kategori ?: '-' }}
                         </td>
 
 
-                        {{-- Price --}}
+
                         <td class="px-5 py-4 font-medium text-gray-900">
                             Rp {{ number_format($product->harga, 0, ',', '.') }}
                         </td>
 
 
-                        {{-- Status --}}
+
                         <td class="px-5 py-4">
 
                             @if($product->status_ketersediaan)
@@ -248,7 +248,7 @@
                         </td>
 
 
-                        {{-- Detail --}}
+
                         <td class="px-5 py-4">
 
                             <div class="flex items-center justify-center gap-2">
@@ -290,7 +290,7 @@
         </div>
 
 
-        {{-- Pagination --}}
+
         @if($products->hasPages())
 
         <div class="flex items-center justify-between border-t border-gray-200 px-5 py-4">

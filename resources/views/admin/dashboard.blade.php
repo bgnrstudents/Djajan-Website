@@ -5,7 +5,7 @@
 @section('content')
 @php($statistics = $analytics['statistics'])
 <div class="mx-auto max-w-7xl space-y-6 pb-10">
-    {{-- Page Header --}}
+
     <x-admin.page-hero
         badge="Pusat Monitoring Bisnis"
         title="Analitik Omzet UMKM"
@@ -25,7 +25,7 @@
         </x-slot:right>
     </x-admin.page-hero>
 
-    {{-- Top Bento KPI Row --}}
+
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan omzet">
         <article class="stat-card stat-card-primary flex flex-col justify-between rounded-2xl bg-djajan-primary p-5 text-white">
             <div class="flex items-start justify-between gap-3">
@@ -80,7 +80,7 @@
         </article>
     </section>
 
-    {{-- Controls Toolbar: Filter Periode + Unduh Laporan PDF (matched equal height) --}}
+
     <section class="grid grid-cols-1 items-stretch gap-4 xl:grid-cols-12" aria-label="Kontrol periode dan laporan">
         <form method="get" action="{{ route('admin.dashboard') }}" class="flex h-full flex-col justify-between rounded-2xl border border-gray-200/90 bg-white p-5 xl:col-span-6" aria-label="Filter periode omzet">
             <div>
@@ -159,7 +159,7 @@
         </form>
     </section>
 
-    {{-- Revenue Breakdown: UMKM vs Platform Fee --}}
+
     <section class="rounded-2xl border border-gray-200/90 bg-white p-5" aria-label="Pendapatan platform dan bagian UMKM">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -195,7 +195,7 @@
         </div>
     </section>
 
-    {{-- Charts Section --}}
+
     <section class="grid grid-cols-1 items-stretch gap-4 xl:grid-cols-5">
         <article class="flex flex-col justify-between rounded-2xl border border-gray-200/90 bg-white p-5 xl:col-span-3">
             <div class="flex flex-wrap items-start justify-between gap-3">
@@ -223,7 +223,7 @@
         </article>
     </section>
 
-    {{-- Ranking Table --}}
+
     <section class="overflow-hidden rounded-2xl border border-gray-200/90 bg-white">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 px-5 py-4">
             <div>
@@ -285,7 +285,7 @@
         </div>
     </section>
 
-    {{-- Top Products & Recent Orders --}}
+
     <section class="grid grid-cols-1 items-stretch gap-4 xl:grid-cols-2" aria-label="Rincian penjualan">
         <article class="flex flex-col overflow-hidden rounded-2xl border border-gray-200/90 bg-white">
             <div class="border-b border-gray-100 px-5 py-4">
@@ -359,7 +359,7 @@
         </article>
     </section>
 
-    {{-- Operational Summary & Pending Submissions --}}
+
     <section class="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
         <article class="flex flex-col justify-between rounded-2xl border border-gray-200/90 bg-white p-5">
             <div>

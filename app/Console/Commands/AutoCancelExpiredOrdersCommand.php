@@ -7,24 +7,12 @@ use Illuminate\Console\Command;
 
 class AutoCancelExpiredOrdersCommand extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
+    /** @var string */
     protected $signature = 'pesanan:auto-cancel 
                             {--simulate-order= : Simulasi instan untuk id_pesanan tertentu (kebutuhan demo)}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
     protected $description = 'Membatalkan pesanan secara otomatis yang melewati batas konfirmasi UMKM (30 mnt Ready Stock / 24 jam PO)';
 
-    /**
-     * Execute the console command.
-     */
     public function handle(OrderCancellationService $cancellationService): int
     {
         $simulateId = $this->option('simulate-order');
@@ -44,4 +32,3 @@ class AutoCancelExpiredOrdersCommand extends Command
         return Command::SUCCESS;
     }
 }
-

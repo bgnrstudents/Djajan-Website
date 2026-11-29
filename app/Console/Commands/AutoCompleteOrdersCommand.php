@@ -8,25 +8,13 @@ use Illuminate\Support\Facades\DB;
 
 class AutoCompleteOrdersCommand extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
+    /** @var string */
     protected $signature = 'pesanan:auto-complete 
                             {--hours=24 : Batas jam setelah status diantar untuk diselesaikan otomatis}
                             {--simulate-order= : Simulasi instan untuk id_pesanan tertentu (kebutuhan demo)}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
     protected $description = 'Menyelesaikan pesanan secara otomatis yang berstatus diantar setelah batas waktu tertentu';
 
-    /**
-     * Execute the console command.
-     */
     public function handle(): int
     {
         $hours = (int) $this->option('hours');

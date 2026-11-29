@@ -26,12 +26,10 @@ class RegisterController extends Controller
         $passwordKonfirmasi = (string) $request->input('password_konfirmasi', '');
         $alamat = trim((string) $request->input('alamat', ''));
 
-        // Validasi kehadiran field
         if ($namaUsaha === '' || $spesialis === '' || $noTelpUsaha === '' || $emailUsaha === '' || $password === '' || $alamat === '') {
             return $this->gagal('Semua field wajib diisi.', 400);
         }
 
-        // Validasi panjang nama usaha (3-120 karakter)
         if (strlen($namaUsaha) < 3) {
             return $this->gagal('Nama usaha minimal 3 karakter.', 400);
         }
@@ -39,17 +37,14 @@ class RegisterController extends Controller
             return $this->gagal('Nama usaha maksimal 120 karakter.', 400);
         }
 
-        // Validasi nama usaha harus mengandung huruf (tidak bisa hanya angka/simbol)
         if (!preg_match('/[A-Za-zÀ-ÖØ-öø-ÿ]/', $namaUsaha)) {
             return $this->gagal('Nama usaha harus mengandung huruf, tidak boleh hanya angka/simbol.', 400);
         }
 
-        // Validasi karakter nama usaha: huruf, angka, spasi, dan tanda & - ' ( ) , .
         if (!preg_match("/^[A-Za-zÀ-ÖØ-öø-ÿ0-9 .,'&()\/-]+$/", $namaUsaha)) {
             return $this->gagal("Nama usaha hanya boleh mengandung huruf, angka, spasi, dan tanda & - ' ( ) , .", 400);
         }
 
-        // Validasi panjang spesialis (min 3, max 150)
         if (strlen($spesialis) < 3) {
             return $this->gagal('Spesialis minimal 3 karakter.', 400);
         }
@@ -57,17 +52,14 @@ class RegisterController extends Controller
             return $this->gagal('Spesialis maksimal 150 karakter.', 400);
         }
 
-        // Validasi spesialis harus mengandung huruf
         if (!preg_match('/[A-Za-zÀ-ÖØ-öø-ÿ]/', $spesialis)) {
             return $this->gagal('Spesialis harus mengandung huruf, tidak boleh hanya angka/simbol.', 400);
         }
 
-        // Validasi karakter spesialis
         if (!preg_match("/^[A-Za-zÀ-ÖØ-öø-ÿ0-9 .,'&()\/-]+$/", $spesialis)) {
             return $this->gagal("Spesialis hanya boleh mengandung huruf, angka, spasi, dan tanda & - ' ( ) , .", 400);
         }
 
-        // Validasi panjang alamat (min 10, max 255)
         if (strlen($alamat) < 10) {
             return $this->gagal('Alamat minimal 10 karakter.', 400);
         }
@@ -75,7 +67,6 @@ class RegisterController extends Controller
             return $this->gagal('Alamat maksimal 255 karakter.', 400);
         }
 
-        // Validasi alamat harus mengandung huruf
         if (!preg_match('/[A-Za-zÀ-ÖØ-öø-ÿ]/', $alamat)) {
             return $this->gagal('Alamat harus mengandung huruf, tidak boleh hanya angka/simbol.', 400);
         }
@@ -88,7 +79,6 @@ class RegisterController extends Controller
             $nomor = '0' . substr($nomor, 2);
         }
 
-        // Validasi nomor telepon: hanya angka, minimal 10 digit, maksimal 13 digit
         if (!preg_match('/^\d+$/', $nomor)) {
             return $this->gagal('Nomor WhatsApp hanya boleh mengandung angka.', 400);
         }
@@ -99,12 +89,10 @@ class RegisterController extends Controller
             return $this->gagal('Nomor WhatsApp maksimal 13 digit.', 400);
         }
 
-        // Validasi format email
         if (!filter_var($emailUsaha, FILTER_VALIDATE_EMAIL)) {
             return $this->gagal('Format email usaha tidak valid.', 400);
         }
 
-        // Validasi panjang password
         if (strlen($password) < 4) {
             return $this->gagal('Kata sandi minimal 4 karakter.', 400);
         }
@@ -112,21 +100,16 @@ class RegisterController extends Controller
             return $this->gagal('Kata sandi maksimal 100 karakter.', 400);
         }
 
-        // Validasi password match
         if ($password !== $passwordKonfirmasi) {
             return $this->gagal('Kata sandi dan konfirmasi kata sandi tidak cocok.', 400);
         }
 
-        // Cek data kembar (nama usaha, nomor WhatsApp, email). Lihat App\Support\ValidasiUmkm.
-        // Respons 409 membawa `data.field` supaya aplikasi menandai kolom yang bermasalah.
         if ($bentrok = ValidasiUmkm::bentrok($namaUsaha, $nomor, $emailUsaha)) {
             return $this->gagal($bentrok['pesan'], 409, ['field' => $bentrok['field']]);
         }
 
-        // Foto profil usaha (opsional) -- supaya admin bisa melihatnya saat meninjau pendaftaran.
         $fotoProfil = UploadFoto::simpan($request, 'foto_profil', 'profil', 'profil');
 
-        // Buat akun baru
         try {
             $umkm = Umkm::create([
                 'foto_profil' => $fotoProfil,
@@ -146,8 +129,6 @@ class RegisterController extends Controller
                 'biaya_pengantaran' => 5000,
             ]);
 
-            // Refresh dari DB supaya kolom yang memakai DEFAULT (bank_kode,
-            // skema_po, dll) ikut terbaca saat disusun ke JSON response.
             $umkm->refresh();
             $data = $umkm->keFormatJson();
 

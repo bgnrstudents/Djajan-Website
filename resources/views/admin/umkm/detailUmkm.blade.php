@@ -4,7 +4,7 @@
 
 @section('content')
 
-<!-- BREADCRUMB -->
+
 <nav class="mb-4">
     <ol class="flex items-center gap-2 text-sm flex-wrap">
         <li>
@@ -19,7 +19,7 @@
     </ol>
 </nav>
 
-<!-- PAGE HEADER -->
+
 <div class="mb-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -45,13 +45,13 @@
     </div>
 </div>
 
-<!-- HERO SECTION -->
+
 <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden mb-6">
     <div class="grid grid-cols-1 lg:grid-cols-2">
-        <!-- Image Side -->
+
         <div class="relative h-64 lg:h-auto bg-gray-100 min-h-[260px]">
             <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&auto=format&fit=crop" alt="Dapur Kreyongan" class="w-full h-full object-cover">
-            
+
             <div class="absolute top-4 left-4">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-djajan-primary text-white text-xs font-medium rounded-full shadow-sm">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -67,7 +67,7 @@
             </div>
         </div>
 
-        <!-- Info Side -->
+
         <div class="p-6 lg:p-8 flex flex-col justify-between">
             <div>
                 <div class="mb-3">
@@ -76,9 +76,9 @@
                         MAKANAN & KATERING
                     </span>
                 </div>
-                
+
                 <h2 class="text-2xl font-bold text-djajan-neutral font-heading tracking-tight mb-2">Dapur Kreyongan</h2>
-                
+
                 <p class="text-sm text-gray-600 leading-relaxed mb-6">
                     Usaha makanan rumahan yang sudah berdiri sejak 2018. Menyediakan nasi kotak, catering acara, dan berbagai olahan makanan khas desa untuk kebutuhan masyarakat sekitar.
                 </p>
@@ -102,18 +102,18 @@
     </div>
 </div>
 
-<!-- DETAIL GRID -->
+
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-    <!-- LEFT COLUMN (2 cols) -->
+
     <div class="lg:col-span-2 space-y-6">
 
-        <!-- Informasi Usaha -->
+
         <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
             <div class="px-6 py-4 border-b border-gray-100">
                 <h3 class="text-base font-semibold text-djajan-neutral font-heading">Informasi Usaha</h3>
             </div>
-            
+
             <div class="p-6">
                 <dl class="grid grid-cols-1 sm:grid-cols-2 gap-y-5 gap-x-8">
                     <div>
@@ -150,7 +150,7 @@
             </div>
         </div>
 
-        <!-- Produk UMKM -->
+
         <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
             <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
                 <div>
@@ -196,13 +196,13 @@
 
     </div>
 
-    <!-- RIGHT COLUMN (1 col) -->
+
     <div class="space-y-6">
 
-        <!-- Status & Metadata -->
+
         <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5">
             <h3 class="text-sm font-semibold text-djajan-neutral font-heading mb-4">Status & Metadata</h3>
-            
+
             <div class="space-y-3">
                 <div class="flex items-center justify-between py-1.5 border-b border-gray-100 text-xs">
                     <span class="text-gray-500">Status</span>
@@ -222,10 +222,10 @@
             </div>
         </div>
 
-        <!-- Kontak Pemilik -->
+
         <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5">
             <h3 class="text-sm font-semibold text-djajan-neutral font-heading mb-4">Kontak Pemilik</h3>
-            
+
             <div class="flex items-center gap-3 mb-4">
                 <div class="w-10 h-10 rounded-full bg-djajan-primary/10 text-djajan-primary flex items-center justify-center font-semibold text-sm font-heading">
                     BS

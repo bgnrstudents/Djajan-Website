@@ -35,11 +35,6 @@ Route::get('/uploads/{folder}/{filename}', $serveUploadImage)
     ->where('filename', '[A-Za-z0-9_.-]+')
     ->name('uploads.gambar');
 
-
-// ======================================================
-// PUBLIC WEBSITE
-// ======================================================
-
 Route::get('/', [HomeController::class, 'index'])
     ->name('public.home');
 
@@ -57,10 +52,6 @@ Route::get('/payment/finish', function () {
 Route::get('/pesanan/{id_pesanan}/struk', [\App\Http\Controllers\Api\CheckoutController::class, 'strukHtml'])
     ->name('pesanan.struk');
 
-
-// ======================================================
-// ADMIN
-// ======================================================
 Route::middleware(['auth', 'administrator'])
     ->prefix('admin')
     ->name('admin.')
@@ -72,20 +63,12 @@ Route::middleware(['auth', 'administrator'])
         Route::get('/notifications/pending-verifications', [NotificationController::class, 'pendingVerifications'])
             ->name('notifications.pending-verifications');
 
-
-        // ==================================================
-        // UMKM
-        // ==================================================
-
-       // Verifikasi Khusus
         Route::get('/umkm/verifikasi', [UmkmController::class, 'verifikasi'])
             ->name('umkm.verifikasi');
 
-       // Data UMKM (bisa difilter ?status=pending|terverifikasi|ditolak)
         Route::get('/umkm', [UmkmController::class, 'index'])
             ->name('umkm.index');
 
-        // Detail UMKM + tombol Setujui/Tolak
         Route::get('/umkm/{umkm}', [UmkmController::class, 'show'])
             ->name('umkm.show');
         Route::get('/umkm/{umkm}/edit', [UmkmController::class, 'edit'])
@@ -93,24 +76,15 @@ Route::middleware(['auth', 'administrator'])
         Route::put('/umkm/{umkm}', [UmkmController::class, 'update'])
             ->name('umkm.update');
 
-        // Setujui / tolak pendaftaran (dari tombol di halaman detail)
         Route::post('/umkm/{umkm}/approve', [UmkmController::class, 'approve'])
             ->name('umkm.approve');
         Route::post('/umkm/{umkm}/reject', [UmkmController::class, 'reject'])
             ->name('umkm.reject');
 
 
-        // Hapus UMKM
         Route::delete('/umkm/{umkm}', [UmkmController::class, 'destroy'])
             ->name('umkm.destroy');
 
-
-        // ==================================================
-        // PRODUCT
-        // ==================================================
-
-        // Form tambah produk untuk UMKM
-        // PRODUCT
         Route::get('/products', [ProductController::class, 'index'])
             ->name('products.index');
 

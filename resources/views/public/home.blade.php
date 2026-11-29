@@ -5,12 +5,11 @@
 @section('content')
 
 <style>
-    /* ===== Carousel (animasi dihandle GSAP) ===== */
+
     .slide-bg {
         will-change: transform, opacity;
     }
 
-    /* ===== Utilities halaman ===== */
     .img-zoom {
         transition: transform .6s cubic-bezier(.25, .46, .45, .94);
     }
@@ -19,7 +18,6 @@
         transform: scale(1.04);
     }
 
-    /* ===== Mobile Optimizations ===== */
     @media (max-width: 1023px) {
 
         /* Hero: Keep original hero sizing */
@@ -63,7 +61,6 @@
         }
     }
 
-    /* ===== Modal mobile ===== */
     #detail-modal .dm-card {
         margin: 1rem;
         max-height: calc(100vh - 2rem);
@@ -88,7 +85,6 @@
         }
     }
 
-    /* ===== Motion system (Produk & UMKM) ===== */
     :root {
         --ease: cubic-bezier(.22, 1, .36, 1);
     }
@@ -210,7 +206,6 @@
         color: #fff;
     }
 
-    /* ===== Katalog produk (list + preview) ===== */
     .plist {
         list-style: none;
         margin: 0;
@@ -572,26 +567,26 @@
 </style>
 
 
-{{-- ==================== 01 · HERO CAROUSEL ==================== --}}
+
 <section id="home" class="relative h-screen min-h-[640px] w-full flex items-center overflow-hidden bg-gray-900 isolate">
 
-    {{-- Slide 1: Sawah Indonesia --}}
+
     <div id="slide-bg-0" class="slide-bg active absolute inset-0 bg-cover bg-center opacity-100"
         style="background-image:url('https://images.unsplash.com/photo-1558005530-a7958896ec60?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')"></div>
 
-    {{-- Slide 2: Pemandangan desa Jawa --}}
+
     <div id="slide-bg-1" class="slide-bg absolute inset-0 bg-cover bg-center opacity-0"
         style="background-image:url('https://images.unsplash.com/photo-1609773036433-e941b471a6b7?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')"></div>
 
-    {{-- Slide 3: Pertanian lokal --}}
+
     <div id="slide-bg-2" class="slide-bg absolute inset-0 bg-cover bg-center opacity-0"
         style="background-image:url('https://images.unsplash.com/photo-1597129778410-0e4932adbd77?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')"></div>
 
-    {{-- Slide 4: Komunitas desa --}}
+
     <div id="slide-bg-3" class="slide-bg absolute inset-0 bg-cover bg-center opacity-0"
         style="background-image:url('https://plus.unsplash.com/premium_photo-1752140697548-999dfafe5b2b?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')"></div>
 
-    {{-- Slide 5: Produk pangan lokal --}}
+
     <div id="slide-bg-4" class="slide-bg absolute inset-0 bg-cover bg-center opacity-0"
         style="background-image:url('https://images.unsplash.com/photo-1696572777898-765c7f33a4d5?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')"></div>
 
@@ -628,16 +623,16 @@
 </section>
 
 
-{{-- ==================== 02 · MENGAPA DJAJAN ==================== --}}
+
 <section id="tentang" class="px-6 lg:px-8 py-20 lg:py-28 bg-white scroll-reveal ">
     <div class="mx-auto max-w-7xl">
 
         <div class="flex flex-col lg:flex-row gap-10 lg:gap-14 items-stretch">
 
-            {{-- KOLOM KIRI: Teks + CTA --}}
+
             <div class="lg:w-[42%] flex-shrink-0 flex flex-col justify-center reveal-item">
 
-                {{-- Label --}}
+
                 <div class="inline-flex items-center gap-2.5 mb-5 w-fit">
                     <div class="w-7 h-7 rounded-full bg-[#0F623F] flex items-center justify-center">
                         <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -647,7 +642,7 @@
                     <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F623F]">Mengapa Djajan?</span>
                 </div>
 
-                {{-- Headline --}}
+
                 <h2 class="font-display text-3xl md:text-4xl font-bold leading-[1.1] text-[#111827] tracking-tight mb-5 reveal-item">
                     Platform yang Menghubungkan
                     <span class="text-[#0F623F]">Desa</span>
@@ -655,12 +650,12 @@
                     <span class="text-[#0F623F]">Dunia.</span>
                 </h2>
 
-                {{-- Subtitle --}}
+
                 <p class="text-ms md:text-base text-[#6B7280] leading-relaxed mb-8 max-w-sm reveal-item">
                     Tiga alasan mengapa Djajan menjadi pilihan tepat untuk mendukung UMKM lokal Desa Kreyongan Atas.
                 </p>
 
-                {{-- CTA Buttons --}}
+
                 <div class="flex flex-wrap items-center gap-4 reveal-item">
                     <a href="#umkm" class="group inline-flex items-center gap-2.5 rounded-full bg-[#0F623F] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0A4A2F] transition-all duration-300 shadow-lg shadow-[#0F623F]/20">
                         Jelajahi UMKM
@@ -678,10 +673,10 @@
 
             </div>
 
-            {{-- KOLOM KANAN: 3 Kartu Foto --}}
+
             <div class="lg:flex-1 grid grid-cols-1 sm:grid-cols-3 gap-4">
 
-                {{-- Card 1 --}}
+
                 <div class="group relative min-h-[280px] sm:min-h-[380px] overflow-hidden rounded-2xl">
                     <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&q=80"
                         alt="Kualitas Terjamin"
@@ -704,7 +699,7 @@
                     </div>
                 </div>
 
-                {{-- Card 2 --}}
+
                 <div class="group relative min-h-[280px] sm:min-h-[380px] overflow-hidden rounded-2xl">
                     <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80"
                         alt="Harga Transparan"
@@ -727,7 +722,7 @@
                     </div>
                 </div>
 
-                {{-- Card 3 --}}
+
                 <div class="group relative min-h-[280px] sm:min-h-[380px] overflow-hidden rounded-2xl">
                     <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&q=80"
                         alt="Ekonomi Lokal"
@@ -757,14 +752,14 @@
 </section>
 
 
-{{-- ==================== 03 · TENTANG DJAJAN (OVERLAP CARD) ==================== --}}
+
 <section id="about" class="relative px-6 lg:px-8 py-20 lg:py-28 pb-20 lg:pb-40 bg-[#FAFAF9] overflow-hidden isolate">
 
     <div class="mx-auto max-w-7xl">
 
         <div class="relative">
 
-            {{-- FOTO --}}
+
             <div class="relative w-full rounded-2xl overflow-hidden shadow-xl" style="aspect-ratio: 16/10;">
                 <img src="https://images.unsplash.com/photo-1667380385292-ad611bbe2296?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
                     alt="Pedagang sayur melayani pembeli di pasar lokal Malang, Jawa Timur"
@@ -780,7 +775,7 @@
                 </div>
             </div>
 
-            {{-- KARTU OVERLAP --}}
+
             <div class="relative lg:absolute lg:-bottom-10 lg:right-10 lg:w-[380px] bg-white rounded-2xl shadow-xl p-7 lg:p-8 border border-gray-100">
 
                 <div class="inline-flex items-center gap-2 mb-5">
@@ -848,7 +843,7 @@
 </section>
 
 
-{{-- ==================== 04 · PRODUK ==================== --}}
+
 @php
 $displayProducts = $products->take(8);
 $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values();
@@ -877,7 +872,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
 
         <link rel="stylesheet" href="{{ asset('css/menu-book.css') }}">
 
-        {{-- BUKU MENU 3D (data dari database lewat $products). --}}
+
         @if($products->isNotEmpty())
         @include('public.partials.menu-book')
         @endif
@@ -885,7 +880,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
         {{-- Daftar produk klasik: tetap ada sebagai cadangan bila buku gagal dimuat / JavaScript mati. --}}
         <div id="product-classic" @if($products->isNotEmpty()) data-has-book @endif>
 
-        {{-- Filter kategori --}}
+
         @if($kategoriList->count() > 1)
         <div class="rv mb-6 lg:mb-8" id="product-filters" role="tablist" aria-label="Filter kategori produk">
             <button type="button" class="fchip is-active" data-filter="all">Semua</button>
@@ -898,7 +893,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
         @if($displayProducts->isNotEmpty())
         <div class="lg:grid lg:grid-cols-12 lg:gap-14">
 
-            {{-- Daftar produk --}}
+
             <ol id="product-list" class="plist lg:col-span-7">
                 @foreach($displayProducts as $product)
                 <li class="prow rv" style="--i: {{ $loop->index % 6 }}"
@@ -936,7 +931,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
                 @endforeach
             </ol>
 
-            {{-- Panel pratinjau (desktop) --}}
+
             <aside class="hidden lg:col-span-5 lg:block" aria-hidden="true">
                 <div class="pview-sticky">
                     <div class="pview-frame">
@@ -969,13 +964,13 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
         </div>
         @endif
 
-        </div>{{-- /#product-classic --}}
+        </div>
 
     </div>
 </section>
 
 
-{{-- ==================== 05 · UMKM ==================== --}}
+
 <section id="umkm" class="relative overflow-hidden bg-[#FAFAF9] px-6 py-20 lg:px-8 lg:py-28">
 
     <span class="bgword" data-parallax-x="0.1" aria-hidden="true" style="left:auto;right:-2rem">LOKASI</span>
@@ -1053,7 +1048,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
             </a>
         </div>
 
-        {{-- Featured --}}
+
         @if($featuredUmkm)
         <article class="rv relative mb-8 overflow-hidden rounded-[2rem] bg-[#0B1512] text-white">
             <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#0F623F]/30 blur-3xl"></div>
@@ -1116,7 +1111,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
         </article>
         @endif
 
-        {{-- Lainnya --}}
+
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             @php
             $otherUmkms = $umkms->filter(fn ($umkm) => !$featuredUmkm || $umkm->id_umkm !== $featuredUmkm->id_umkm);
@@ -1189,7 +1184,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
 </section>
 
 
-{{-- ==================== 06 · CTA (DOWNLOAD APP) ==================== --}}
+
 <section id="cta" class="relative py-24 lg:py-32 px-6 lg:px-8 overflow-hidden isolate">
     <div class="absolute inset-0">
         <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1920&q=80" alt="" class="w-full h-full object-cover">
@@ -1199,24 +1194,24 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
     <div class="relative mx-auto max-w-3xl">
         <div class="text-center">
 
-            {{-- Label --}}
+
             <div class="inline-flex items-center gap-2.5 mb-6">
                 <div class="w-1.5 h-1.5 rounded-full bg-[#F59E0B]"></div>
                 <span class="text-[11px] font-bold uppercase tracking-wider text-[#F59E0B]">Aplikasi Mobile</span>
             </div>
 
-            {{-- Headline --}}
+
             <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] text-white tracking-tight mb-5">
                 Belanja Lebih Mudah<br class="hidden md:block">
                 dengan <span class="text-[#F59E0B]">Aplikasi Djajan.</span>
             </h2>
 
-            {{-- Paragraf --}}
+
             <p class="text-base md:text-lg text-white/70 leading-relaxed max-w-xl mx-auto mb-8">
                 Download aplikasi kami untuk pengalaman belanja yang lebih cepat. Temukan produk lokal Desa Kreyongan Atas langsung dari genggaman tangan Anda.
             </p>
 
-            {{-- Download Button --}}
+
             <div class="mb-4">
                 <a href="{{ asset('apk/djajan.apk') }}"
                     download
@@ -1228,7 +1223,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
                 </a>
             </div>
 
-            {{-- Version Info --}}
+
             <p class="text-sm text-white/50">
                 Versi 1.0.0 &middot; 15 MB &middot; Android 5.0+
             </p>
@@ -1238,7 +1233,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
 </section>
 
 
-{{-- ==================== MODAL DETAIL ==================== --}}
+
 <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
     <div class="dm-card">
         <button type="button" class="dm-close" data-modal-close aria-label="Tutup">&times;</button>
@@ -1271,7 +1266,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
 
 @push('scripts')
 <style>
-    /* ===== Modal Detail ===== */
+
     #detail-modal {
         position: fixed;
         inset: 0;
@@ -1466,7 +1461,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
 </style>
 
 <script>
-    /* ---------- Modal Detail ---------- */
+
     (function() {
         const modal = document.getElementById('detail-modal');
         if (!modal) return;
@@ -1639,7 +1634,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
     if (!window.djajanMenuBook) document.documentElement.classList.add('mb-failed');
 </script>
 
-<!-- GSAP Animations for Home -->
+
 <script src="{{ asset('js/home-gsap.js') }}"></script>
 
 

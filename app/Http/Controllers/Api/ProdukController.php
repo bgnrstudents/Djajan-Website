@@ -46,6 +46,7 @@ class ProdukController extends Controller
 
     public function store(Request $request): JsonResponse
     {
+        // Cegah duplikat nama/harga dan pastikan produk PO tidak menyimpan stok.
         $idUmkm = (int) $request->user()->id_umkm;
         $nama   = trim((string) $request->input('nama_produk', ''));
         $harga  = (int) $request->input('harga', 0);
@@ -57,7 +58,6 @@ class ProdukController extends Controller
             return $this->gagal($error, 400);
         }
 
-        // Tolak produk kembar (nama sama, tanpa peduli huruf besar/kecil, + harga sama).
         if ($error = ValidasiProduk::duplikat($idUmkm, $nama, $harga)) {
             return $this->gagal($error, 409, ['field' => 'nama_produk']);
         }
@@ -70,7 +70,6 @@ class ProdukController extends Controller
         $deskripsi  = mb_substr((string) $request->input('deskripsi', ''), 0, ValidasiProduk::DESKRIPSI_MAKS_PANJANG);
         $stok       = min(ValidasiProduk::STOK_MAKSIMAL, max(0, (int) $request->input('stok', 0)));
         $minOrderPo = min(ValidasiProduk::MIN_ORDER_PO_MAKSIMAL, max(0, (int) $request->input('min_order_po', 0)));
-        // Pre-order murni tidak punya stok: pelanggan yang menentukan jumlah pesanannya.
         if ($mode === 'pre_order') {
             $stok = 0;
         }
@@ -111,6 +110,7 @@ class ProdukController extends Controller
 
     public function update(Request $request): JsonResponse
     {
+        // Validasi sebelum simpan; cek duplikat hanya jika nama atau harga berubah.
         $idProduk = (int) $request->input('id_produk', 0);
         if ($idProduk <= 0) {
             return $this->gagal('Parameter id_produk wajib diisi.', 400);
@@ -121,7 +121,6 @@ class ProdukController extends Controller
             return $this->gagal('Produk tidak ditemukan.', 404);
         }
 
-        // Validasi dulu SEBELUM apa pun disimpan (sama seperti PHP Native lama).
         if ($request->has('nama_produk')) {
             if ($error = ValidasiProduk::nama((string) $request->input('nama_produk'))) {
                 return $this->gagal($error, 400);
@@ -160,12 +159,8 @@ class ProdukController extends Controller
             }
         }
 
-        // Cek duplikat memakai nama & harga AKHIR (yang baru dikirim, atau yang lama
-        // bila tidak diubah). Produk ini sendiri dikecualikan.
         $namaAkhir  = $request->has('nama_produk') ? trim((string) $request->input('nama_produk')) : (string) $produk->nama_produk;
         $hargaAkhir = $request->has('harga') ? (int) $request->input('harga') : (int) $produk->harga;
-        // Hanya diperiksa bila nama/harga benar-benar berubah, supaya mengubah stok
-        // atau status tayang pada data lama yang terlanjur kembar tetap bisa dilakukan.
         $namaHargaBerubah = ValidasiProduk::normalisasiNama($namaAkhir) !== ValidasiProduk::normalisasiNama((string) $produk->nama_produk)
             || $hargaAkhir !== (int) $produk->harga;
         if ($namaHargaBerubah && ($error = ValidasiProduk::duplikat((int) $produk->id_umkm, $namaAkhir, $hargaAkhir, (int) $produk->id_produk))) {

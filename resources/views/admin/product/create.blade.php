@@ -4,7 +4,7 @@
 
 @section('content')
 
-<!-- BREADCRUMB -->
+
 <nav class="mb-4">
     <ol class="flex items-center gap-2 text-sm">
         <li><a href="{{ route('admin.dashboard') }}" class="text-gray-500 hover:text-djajan-primary transition-colors">Dashboard</a></li>
@@ -17,7 +17,7 @@
     </ol>
 </nav>
 
-<!-- PAGE HEADER -->
+
 <div class="mb-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -34,7 +34,7 @@
     </div>
 </div>
 
-<!-- VALIDATION ERROR -->
+
 @if ($errors->any())
 <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4">
     <div class="flex items-start gap-3">
@@ -51,11 +51,11 @@
 </div>
 @endif
 
-<!-- FORM CONTAINER -->
+
 <form action="{{ route('admin.products.store', $umkm->id_umkm) }}" method="POST" enctype="multipart/form-data" class="space-y-6 max-w-4xl">
     @csrf
 
-    <!-- INFORMASI PRODUK -->
+
     <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-gray-100">
             <h2 class="text-sm font-semibold text-djajan-neutral font-heading">Informasi Produk</h2>
@@ -63,7 +63,7 @@
         </div>
 
         <div class="p-6 space-y-5">
-            <!-- NAMA PRODUK -->
+
             <div>
                 <label for="nama_produk" class="block text-sm font-medium text-gray-700 mb-1.5">
                     Nama Produk <span class="text-red-500">*</span>
@@ -74,7 +74,7 @@
                 @enderror
             </div>
 
-            <!-- KATEGORI + HARGA -->
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
                     <label for="id_kategori" class="block text-sm font-medium text-gray-700 mb-1.5">Kategori Produk</label>
@@ -103,7 +103,7 @@
                 </div>
             </div>
 
-            <!-- DESKRIPSI -->
+
             <div>
                 <div class="flex items-center justify-between mb-1.5">
                     <label for="deskripsi" class="block text-sm font-medium text-gray-700">Deskripsi Singkat</label>
@@ -117,7 +117,7 @@
         </div>
     </div>
 
-    <!-- GAMBAR PRODUK -->
+
     <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-gray-100">
             <h2 class="text-sm font-semibold text-djajan-neutral font-heading">Gambar Produk</h2>
@@ -139,7 +139,7 @@
                 <input id="gambar" name="gambar_produk" type="file" class="hidden" accept="image/jpeg,image/png,image/webp">
             </div>
 
-            <!-- PREVIEW GAMBAR -->
+
             <div id="image-preview" class="hidden mt-4">
                 <p class="text-xs font-semibold text-gray-700 uppercase tracking-wider font-heading mb-2">Preview Gambar</p>
                 <div class="relative max-w-xs rounded-xl overflow-hidden border border-gray-200 shadow-sm">
@@ -157,7 +157,7 @@
         </div>
     </div>
 
-    <!-- MODE PENJUALAN & STOK -->
+
     <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-gray-100">
             <h2 class="text-sm font-semibold text-djajan-neutral font-heading">Mode Penjualan & Stok</h2>
@@ -203,7 +203,7 @@
         </div>
     </div>
 
-    <!-- ACTION BUTTONS -->
+
     <div class="flex items-center justify-end gap-3 pt-2">
         <a href="{{ route('admin.umkm.edit', $umkm->id_umkm) }}" class="px-4 py-2.5 bg-white border border-gray-200 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50 transition-colors">
             Batal

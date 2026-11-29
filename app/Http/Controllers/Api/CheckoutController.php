@@ -1223,9 +1223,8 @@ class CheckoutController extends Controller
             return response()->json(['status' => 'configuration_error'], 200);
         }
 
-        // ---------------------------------------------------------------
         // Verifikasi signature — jika gagal, coba fallback via API
-        // ---------------------------------------------------------------
+
         $signatureValid = $midtransService->verifyCallback($payload, $serverKey);
 
         if (!$signatureValid) {
@@ -1257,9 +1256,8 @@ class CheckoutController extends Controller
             return response()->json(['status' => 'invalid_signature'], 200);
         }
 
-        // ---------------------------------------------------------------
         // Proses notifikasi — cari CheckoutGroup atau Pesanan
-        // ---------------------------------------------------------------
+
         return $this->applyPaymentNotification($orderId, $transactionStatus, $payload);
     }
 
@@ -1268,7 +1266,7 @@ class CheckoutController extends Controller
      */
     private function applyPaymentNotification(string $orderId, string $transactionStatus, array $payload): JsonResponse
     {
-        // ---- Coba CheckoutGroup dulu (multi-order checkout) ----
+
         $checkoutGroup = CheckoutGroup::where('id_checkout', $orderId)
             ->orWhere('midtrans_order_id', $orderId)
             ->first();
@@ -1316,7 +1314,6 @@ class CheckoutController extends Controller
             return response()->json(['status' => 'success', 'payment_status' => $newStatus], 200);
         }
 
-        // ---- Fallback: cari Pesanan tunggal ----
         $order = Pesanan::where('id_pesanan', $orderId)
             ->orWhere('midtrans_order_id', $orderId)
             ->first();

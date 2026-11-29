@@ -10,22 +10,15 @@ class HomeController extends Controller
 {
     public function index()
     {
-        // UMKM yang sudah terverifikasi admin & tokonya sedang aktif -- ini
-        // yang boleh tampil di halaman publik. Tabel `umkm` (asli, dipakai 
-        // bareng aplikasi Flutter) tidak punya kolom `status_publikasi` atau
-        // `unggulan`, jadi kriteria tampil publik dipetakan ke
-        // `status_verifikasi = 'terverifikasi'` + `toko_aktif = true`.
+        // Tampilkan UMKM terverifikasi yang aktif; unggulan ditentukan dari jumlah produk.
         $umkms = Umkm::where('status_verifikasi', 'terverifikasi')
             ->where('toko_aktif', true)
             ->withCount('produk')
             ->latest('created_at')
             ->get();
 
-        // "UMKM unggulan" dihitung, bukan disimpan sebagai flag -- dipilih
-        // dari UMKM aktif dengan jumlah produk terbanyak.
         $featuredUmkm = $umkms->sortByDesc('produk_count')->first();
 
-        // Produk yang tersedia, milik UMKM yang sudah terverifikasi & aktif.
         $products = Produk::where('status_ketersediaan', true)
             ->whereHas('umkm', function ($query) {
                 $query->where('status_verifikasi', 'terverifikasi')
@@ -35,7 +28,6 @@ class HomeController extends Controller
             ->latest()
             ->get();
 
-        // Statistik untuk halaman Home
         $totalUmkm = $umkms->count();
 
         $totalProducts = $products->count();

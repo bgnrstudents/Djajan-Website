@@ -4,7 +4,7 @@
 
 @section('content')
 
-<!-- BREADCRUMB -->
+
 <nav class="mb-4">
     <ol class="flex items-center gap-2 text-sm">
         <li><a href="{{ route('admin.dashboard') }}" class="text-gray-500 hover:text-djajan-primary transition-colors">Dashboard</a></li>
@@ -15,7 +15,7 @@
     </ol>
 </nav>
 
-<!-- PAGE HEADER -->
+
 <div class="mb-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -32,16 +32,16 @@
     </div>
 </div>
 
-<!-- FORM -->
+
 <form action="{{ route('admin.umkm.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        <!-- LEFT COLUMN (Main Info) -->
+
         <div class="lg:col-span-2 space-y-6">
 
-            <!-- Card 1: Informasi Dasar -->
+
             <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
                 <div class="px-6 py-4 border-b border-gray-100">
                     <h3 class="text-sm font-semibold text-djajan-neutral font-heading">Informasi Dasar UMKM</h3>
@@ -50,7 +50,7 @@
 
                 <div class="p-6 space-y-5">
 
-                    <!-- Nama UMKM -->
+
                     <div>
                         <label for="nama_umkm" class="block text-sm font-medium text-gray-700 mb-1.5">
                             Nama UMKM <span class="text-red-500">*</span>
@@ -63,7 +63,7 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <!-- Kategori -->
+
                         <div>
                             <label for="kategori" class="block text-sm font-medium text-gray-700 mb-1.5">
                                 Kategori <span class="text-red-500">*</span>
@@ -79,7 +79,7 @@
                             @error('kategori') <p class="mt-1.5 text-xs text-red-600 font-medium">{{ $message }}</p> @enderror
                         </div>
 
-                        <!-- Tahun Berdiri -->
+
                         <div>
                             <label for="tahun_berdiri" class="block text-sm font-medium text-gray-700 mb-1.5">
                                 Tahun Berdiri
@@ -89,7 +89,7 @@
                         </div>
                     </div>
 
-                    <!-- Deskripsi -->
+
                     <div>
                         <label for="deskripsi" class="block text-sm font-medium text-gray-700 mb-1.5">
                             Deskripsi Singkat
@@ -102,7 +102,7 @@
                         @error('deskripsi') <p class="mt-1.5 text-xs text-red-600 font-medium">{{ $message }}</p> @enderror
                     </div>
 
-                    <!-- Alamat Detail -->
+
                     <div>
                         <label for="alamat" class="block text-sm font-medium text-gray-700 mb-1.5">
                             Alamat Lengkap <span class="text-red-500">*</span>
@@ -113,13 +113,13 @@
                         @enderror
                     </div>
 
-                    <!-- Upload Gambar -->
+
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1.5">
                             Foto / Logo UMKM
                         </label>
 
-                        <!-- Preview Container -->
+
                         <div id="gambar-preview-container" class="hidden mb-3 space-y-3">
                             <div class="relative overflow-hidden rounded-xl border border-gray-200 bg-gray-50 max-w-sm">
                                 <img id="gambar-preview" src="" alt="Preview Logo / Foto UMKM" class="w-full h-48 object-cover">
@@ -136,7 +136,7 @@
                             </div>
                         </div>
 
-                        <!-- Upload Container -->
+
                         <div id="gambar-upload-container">
                             <label for="file-upload" id="dropzone-label"
                                 class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-xl hover:border-djajan-primary transition-colors bg-gray-50/50 cursor-pointer group">
@@ -190,10 +190,10 @@
 
         </div>
 
-        <!-- RIGHT COLUMN (Settings & Owner) -->
+
         <div class="space-y-6">
 
-            <!-- Card: Data Pemilik -->
+
             <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
                 <div class="px-6 py-4 border-b border-gray-100">
                     <h3 class="text-sm font-semibold text-djajan-neutral font-heading">Data Pemilik</h3>
@@ -221,14 +221,14 @@
                 </div>
             </div>
 
-            <!-- Card: Pengaturan Tampilan -->
+
             <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
                 <div class="px-6 py-4 border-b border-gray-100">
                     <h3 class="text-sm font-semibold text-djajan-neutral font-heading">Pengaturan & Status</h3>
                 </div>
                 <div class="p-6 space-y-5">
 
-                    <!-- Toggle Unggulan -->
+
                     <label class="flex items-start gap-3 p-3.5 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50/80 transition-colors">
                         <input type="checkbox" name="unggulan" value="1" {{ old('unggulan') ? 'checked' : '' }} class="mt-0.5 w-4 h-4 text-djajan-primary border-gray-300 rounded focus:ring-djajan-primary">
                         <div>
@@ -242,7 +242,7 @@
                         </div>
                     </label>
 
-                    <!-- Status -->
+
                     <div>
                         <label for="status_publikasi" class="block text-sm font-medium text-gray-700 mb-1.5">Status Publikasi <span class="text-red-500">*</span></label>
                         <select id="status_publikasi" name="status_publikasi" class="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-djajan-primary/20 focus:border-djajan-primary transition-colors cursor-pointer @error('status_publikasi') border-red-300 @enderror">
@@ -261,7 +261,7 @@
                 </div>
             </div>
 
-            <!-- Submit Button Card -->
+
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
                 <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-djajan-primary text-white text-sm font-semibold rounded-lg hover:bg-djajan-primary-hover transition-colors shadow-sm">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

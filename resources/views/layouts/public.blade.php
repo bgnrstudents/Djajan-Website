@@ -8,19 +8,19 @@
     <link rel="icon" type="image/png" href="{{ asset('logo_djajan_mark.png') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo_djajan_mark.png') }}">
-    
-    <!-- Tailwind CSS CDN -->
+
+
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Inter + Sora + Lora wordmark -->
+
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,600;0,700;1,600;1,700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- GSAP Flag -->
+
+
     <script>document.documentElement.classList.add('js', 'gsap-on');</script>
-    
-    
+
+
     <script>
         tailwind.config = {
             theme: {
@@ -54,7 +54,7 @@
             opacity: 1 !important;
             transform: none !important;
         }
-        
+
         .public-navbar,
         .public-navbar nav,
         .nav-link,
@@ -208,7 +208,6 @@
 
 <body class="bg-gray-50 text-gray-900 antialiased overflow-x-hidden">
 
-    <!-- ==================== DESKTOP NAVBAR ==================== -->
     <div id="public-navbar" class="public-navbar fixed left-1/2 top-6 z-50 -translate-x-1/2">
         <nav class="relative flex items-center rounded-full py-2" aria-label="Navigasi utama">
             <div class="desktop-nav-links">
@@ -243,29 +242,29 @@
         </nav>
     </aside>
 
-    <!-- Main Content -->
+
     <main>
         @yield('content')
     </main>
 
-  {{-- ==================== FOOTER (LIGHT EDITORIAL) ==================== --}}
+
 <footer id="kontak" class="bg-[#FAFAF9] border-t border-gray-200">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
 
-        {{-- Main Footer --}}
+
         <div class="py-16 lg:py-20">
             <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
 
-                {{-- LEFT: Brand + WhatsApp CTA --}}
+
                 <div class="lg:col-span-7">
 
-                    {{-- Logo --}}
+
                     <a href="#home" class="inline-flex items-center gap-3 mb-8 group" aria-label="Djajan - Beranda">
                         <img src="{{ asset('logo_djajan.png') }}" alt="Djajan" class="h-9 w-auto object-contain transition-transform group-hover:scale-105">
                         <span class="font-wordmark text-2xl font-bold italic tracking-[-0.06em] text-[#0F623F]">Djajan</span>
                     </a>
 
-                    {{-- Tagline --}}
+
                     <h3 class="font-display text-3xl lg:text-4xl font-bold leading-[1.1] text-[#111827] tracking-tight mb-4 max-w-md">
                         Dari desa, untuk semua.
                         <span class="text-[#0F623F] block mt-2">Mari dukung bersama.</span>
@@ -275,7 +274,7 @@
                         Platform digital untuk mengenalkan UMKM dan produk lokal Desa Kreyongan Atas agar lebih mudah ditemukan.
                     </p>
 
-                    {{-- WhatsApp CTA (Primary Action) --}}
+
                     <a href="https://wa.me/6281234567890?text=Halo%20Djajan,%20saya%20ingin%20bertanya%20tentang%20UMKM%20Desa%20Kreyongan%20Atas" 
                        target="_blank"
                        class="group inline-flex items-center gap-3 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#20BA5A] transition-all duration-300 shadow-lg shadow-[#25D366]/20">
@@ -288,7 +287,7 @@
                         </svg>
                     </a>
 
-                    {{-- Contact Info (Secondary) --}}
+
                     <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-6 text-sm">
                         <a href="mailto:halo@djajan.id" class="inline-flex items-center gap-2 text-[#6B7280] hover:text-[#0F623F] transition-colors">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -308,11 +307,11 @@
 
                 </div>
 
-                {{-- RIGHT: Links + Social --}}
+
                 <div class="lg:col-span-5 lg:pl-8">
                     <div class="grid grid-cols-2 gap-8">
 
-                        {{-- Navigasi --}}
+
                         <div>
                             <h4 class="text-[11px] font-bold uppercase tracking-wider text-[#9B9B9B] mb-5">Navigasi</h4>
                             <ul class="space-y-3.5">
@@ -323,7 +322,7 @@
                             </ul>
                         </div>
 
-                        {{-- Informasi --}}
+
                         <div>
                             <h4 class="text-[11px] font-bold uppercase tracking-wider text-[#9B9B9B] mb-5">Informasi</h4>
                             <ul class="space-y-3.5">
@@ -336,7 +335,7 @@
 
                     </div>
 
-                    {{-- Social Links --}}
+
                     <div class="mt-10 pt-8 border-t border-gray-200">
                         <p class="text-[11px] font-bold uppercase tracking-wider text-[#9B9B9B] mb-4">Ikuti Kami</p>
                         <div class="flex items-center gap-3">
@@ -363,7 +362,7 @@
             </div>
         </div>
 
-        {{-- Bottom Bar --}}
+
         <div class="border-t border-gray-200 py-6">
             <div class="flex flex-col md:flex-row items-center justify-between gap-3">
 
@@ -381,7 +380,6 @@
     </div>
 </footer>
 
-    <!-- ==================== SCRIPTS ==================== -->
     <script>
         const publicNavbar = document.getElementById('public-navbar');
         const mobileHeader = document.getElementById('mobile-header');
@@ -497,7 +495,7 @@
         updateActiveSection();
     </script>
 
-    <!-- GSAP Core & Plugins (CDN) -->
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>

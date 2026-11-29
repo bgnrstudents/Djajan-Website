@@ -59,12 +59,12 @@
 
     <div class="mb-table">
 
-        {{-- ===== Latar: meja marmer putih + cahaya jendela (dekoratif) ===== --}}
+
         <div class="mb-room" aria-hidden="true">
             <div class="mb-marble"></div>
             <div class="mb-window"></div>
 
-            {{-- Ranting hijau kecil (kiri bawah) --}}
+
             <svg class="mb-prop mb-prop--sprig" viewBox="0 0 340 250">
                 <defs><filter id="mbSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
                 <g id="mbSprigShape">
@@ -86,7 +86,7 @@
                 <use href="#mbSprigShape" fill="#1f3a2b" opacity=".16" filter="url(#mbSoft)" transform="translate(14 22)" style="mix-blend-mode:multiply"/>
             </svg>
 
-            {{-- Cangkir putih + teh hijau (kanan bawah) --}}
+
             <svg class="mb-prop mb-prop--cup" viewBox="0 0 230 210">
                 <defs>
                     <radialGradient id="mbSau" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e7e2"/></radialGradient>
@@ -116,7 +116,7 @@
                     <span class="mb-under" aria-hidden="true"></span>
                     <div id="menu-book">
 
-                        {{-- 0 · Sampul depan --}}
+
                         <div class="mb-page mb-cover" data-density="hard">
                             <div class="mb-cover-in">
                                 <div class="mb-badge">
@@ -130,7 +130,7 @@
                             </div>
                         </div>
 
-                        {{-- 1 · Selamat datang --}}
+
                         <div class="mb-page">
                             <div class="mb-paper mb-center">
                                 {{-- <div class="mb-welcome-gallery" role="img" aria-label="Foto aktivitas UMKM lokal di Malang dan Bali, berganti otomatis">
@@ -149,7 +149,7 @@
                             </div>
                         </div>
 
-                        {{-- 2 · Daftar isi (per UMKM) --}}
+
                         <div class="mb-page">
                             <div class="mb-paper">
                                 <div class="mb-head"><span class="mb-cat">Djajan</span></div>
@@ -159,7 +159,7 @@
                                     @foreach($bookChapters->take(12) as $ch)
                                     <li>
                                         <button type="button" data-goto-chapter="{{ $ch['slug'] }}">
-                                            <span class="mb-mini">{{ $ch['ini'] }}@if($ch['foto'])<img src="{{ $ch['foto'] }}" alt="" loading="lazy" decoding="async" onerror="this.remove()">@endif</span>
+                                            <span class="mb-mini">{{ $ch['ini'] }}@if($ch['foto'])<img src="{{ $ch['foto'] }}" alt="" decoding="async" onerror="this.remove()">@endif</span>
                                             <span class="mb-toc-name">{{ $ch['nama'] }}</span>
                                             <span class="mb-toc-dots"></span>
                                             <span class="mb-count">{{ $ch['jumlah'] }} menu</span>
@@ -172,10 +172,10 @@
                             </div>
                         </div>
 
-                        {{-- Bab per UMKM --}}
+
                         @foreach($bookChapters as $ch)
 
-                        {{-- Halaman identitas UMKM (kiri) --}}
+
                         <div class="mb-page" data-chapter="{{ $ch['slug'] }}" data-umkm-name="{{ $ch['nama'] }}">
                             <div class="mb-paper">
                                 <div class="mb-head"><span class="mb-cat">Penjual {{ $ch['no'] }} dari {{ $totalUmkm }}</span></div>
@@ -212,7 +212,7 @@
                             </div>
                         </div>
 
-                        {{-- Satu halaman per produk milik UMKM ini --}}
+
                         @foreach($ch['produk'] as $p)
                         @php
                             $kat   = $p->kategori ?: 'Produk';
@@ -225,7 +225,7 @@
                             <div class="mb-paper">
                                 <div class="mb-head">
                                     <span class="mb-who">
-                                        <span class="mb-mini">{{ $ch['ini'] }}@if($ch['foto'])<img src="{{ $ch['foto'] }}" alt="" loading="lazy" decoding="async" onerror="this.remove()">@endif</span>
+                                        <span class="mb-mini">{{ $ch['ini'] }}@if($ch['foto'])<img src="{{ $ch['foto'] }}" alt="" decoding="async" onerror="this.remove()">@endif</span>
                                         <span class="mb-who-name">{{ $ch['nama'] }}</span>
                                     </span>
                                     <span class="mb-cat">{{ $kat }}</span>
@@ -233,7 +233,7 @@
 
                                 <div class="mb-photo {{ $foto ? '' : 'is-broken' }}">
                                     @if($foto)
-                                    <img src="{{ $foto }}" alt="{{ $p->nama_produk }}" loading="lazy" decoding="async"
+                                    <img src="{{ $foto }}" alt="{{ $p->nama_produk }}" decoding="async"
                                         onload="this.classList.add('is-loaded');this.parentNode.classList.add('is-loaded')"
                                         onerror="this.parentNode.classList.add('is-broken')">
                                     @endif
@@ -271,7 +271,7 @@
                         </div>
                         @endforeach
 
-                        {{-- Halaman penutup bab (hanya bila jumlah halaman bab ganjil) --}}
+
                         @if($ch['butuhPenutup'])
                         <div class="mb-page" data-chapter="{{ $ch['slug'] }}" data-umkm-name="{{ $ch['nama'] }}">
                             <div class="mb-paper mb-center">
@@ -286,7 +286,7 @@
 
                         @endforeach
 
-                        {{-- Penutup: 2 halaman --}}
+
                         <div class="mb-page">
                             <div class="mb-paper mb-center">
                                 <span class="mb-orn mb-orn--paper" aria-hidden="true"></span>
@@ -302,7 +302,7 @@
                             </div>
                         </div>
 
-                        {{-- Sampul belakang --}}
+
                         <div class="mb-page mb-back" data-density="hard">
                             <div class="mb-back-in">
                                 <div class="mb-badge" style="width:18cqw"><img src="{{ asset('logo_djajan_mark.png') }}" alt="" width="512" height="492" decoding="async"></div>

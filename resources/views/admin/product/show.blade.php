@@ -4,7 +4,7 @@
 
 <div class="space-y-6">
 
-    {{-- Breadcrumb --}}
+
     <div class="flex items-center gap-2 text-sm text-gray-500">
         <a href="{{ route('admin.products.index') }}" class="hover:text-[#0F623F]">
             Data Produk
@@ -18,7 +18,7 @@
     </div>
 
 
-    {{-- Header --}}
+
     <div class="flex items-center justify-between">
 
         <div>
@@ -44,10 +44,10 @@
     </div>
 
 
-    {{-- Main Information --}}
+
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
 
-        {{-- Image --}}
+
         <div class="rounded-xl border border-gray-200 bg-white p-5">
 
             <div class="aspect-square overflow-hidden rounded-lg bg-gray-100">
@@ -73,7 +73,7 @@
         </div>
 
 
-        {{-- Product Info --}}
+
         <div class="lg:col-span-2 rounded-xl border border-gray-200 bg-white p-6">
 
             <div class="flex items-start justify-between gap-4">
@@ -180,7 +180,7 @@
             </div>
 
 
-            {{-- Description --}}
+
             <div class="mt-7 border-t border-gray-100 pt-6">
 
                 <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
@@ -198,7 +198,7 @@
     </div>
 
 
-    {{-- UMKM Information --}}
+
     <div class="rounded-xl border border-gray-200 bg-white p-6">
 
         <div class="flex items-center justify-between">

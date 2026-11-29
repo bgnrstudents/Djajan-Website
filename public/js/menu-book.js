@@ -29,7 +29,6 @@
         var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
         var total = pages.length;
 
-        /* ---------- Nomor halaman, daftar isi & indeks menu ---------- */
         var firstOfChapter = {};
         var pageOfProduct = {};
         pages.forEach(function (p, i) {
@@ -53,18 +52,49 @@
             if (label) label.textContent = idx + 1;
         });
 
-        /* ---------- Preload gambar halaman sekitar ---------- */
+        function syncPageImages(pageEl) {
+            if (!pageEl) return;
+            pageEl.querySelectorAll('img[src]').forEach(function (img) {
+                if (img.getAttribute('loading') === 'lazy') {
+                    img.removeAttribute('loading');
+                }
+                var parent = img.parentNode;
+                if (img.complete) {
+                    if (img.naturalWidth > 0) {
+                        img.classList.add('is-loaded');
+                        if (parent) parent.classList.add('is-loaded');
+                    } else if (parent && parent.classList.contains('mb-photo')) {
+                        parent.classList.add('is-broken');
+                    }
+                } else if (!img.dataset.mbBound) {
+                    img.dataset.mbBound = '1';
+                    img.addEventListener('load', function () {
+                        img.classList.add('is-loaded');
+                        if (parent) parent.classList.add('is-loaded');
+                    });
+                    img.addEventListener('error', function () {
+                        if (parent && parent.classList.contains('mb-photo')) {
+                            parent.classList.add('is-broken');
+                        }
+                    });
+                }
+            });
+        }
+
         var preloaded = {};
         function preload(center) {
             for (var i = Math.max(0, center - 1); i <= Math.min(total - 1, center + 4); i++) {
+                syncPageImages(pages[i]);
                 if (preloaded[i]) continue;
                 preloaded[i] = true;
-                var img = pages[i].querySelector('img[src]');
-                if (img) { var im = new Image(); im.decoding = 'async'; im.src = img.getAttribute('src'); }
+                pages[i].querySelectorAll('img[src]').forEach(function (img) {
+                    var im = new Image();
+                    im.decoding = 'async';
+                    im.src = img.getAttribute('src');
+                });
             }
         }
 
-        /* ---------- Buat buku ---------- */
         var flip = new window.St.PageFlip(root, {
             width: 440,
             height: 620,
@@ -85,8 +115,8 @@
             clickEventForward: true
         });
         flip.loadFromHTML(pages);
+        pages.forEach(syncPageImages);
 
-        /* ---------- Elemen kontrol ---------- */
         var btnPrev = stage.querySelector('[data-mb-prev]');
         var btnNext = stage.querySelector('[data-mb-next]');
         var btnOpen = stage.querySelector('[data-mb-open]');
@@ -145,7 +175,6 @@
             if (!stage.classList.contains('is-ready')) { stage.classList.add('is-ready'); html.classList.add('mb-ready'); applyState(flip.getCurrentPageIndex()); }
         }, 600);
 
-        /* ---------- Tombol & navigasi ---------- */
         function next() { flip.flipNext(); }
         function prev() { flip.flipPrev(); }
         if (btnNext) btnNext.addEventListener('click', next);
@@ -174,7 +203,6 @@
             else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
         });
 
-        /* ---------- Muncul saat terlihat di layar ---------- */
         if ('IntersectionObserver' in window) {
             var io = new IntersectionObserver(function (entries) {
                 entries.forEach(function (en) {
@@ -186,7 +214,6 @@
             stage.classList.add('is-in-view');
         }
 
-        /* ---------- Efek miring 3D mengikuti kursor (desktop) ---------- */
         var tilt = stage.querySelector('.mb-tilt');
         if (tilt && finePointer && !reduceMotion) {
             var raf = 0, tx = 0, ty = 0;

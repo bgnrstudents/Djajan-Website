@@ -16,11 +16,11 @@ class DashboardController extends Controller
 {
     use ApiResponse;
 
+    // Menghitung ringkasan pesanan, omzet, dan penjualan UMKM untuk periode yang dipilih.
     public function ringkasan(Request $request): JsonResponse
     {
         $idUmkm = (int) $request->user()->id_umkm;
 
-        // Auto-complete lazy check untuk pesanan diantar yang melewati 24 jam
         Artisan::call('pesanan:auto-complete');
         $validated = $request->validate([
             'mulai' => ['nullable', 'date_format:Y-m-d'],
@@ -52,7 +52,6 @@ class DashboardController extends Controller
         $komisiPeriode = (int) (clone $pesananPeriode)->sum('biaya_layanan');
         $omzetProdukPeriode = $omzetKotorPeriode;
 
-        // Breakdown Periode: COD vs Digital
         $idPesananCodPeriode = (clone $pesananPeriode)
             ->where('metode_pembayaran', 'cod')
             ->select('id_pesanan');
@@ -96,7 +95,6 @@ class DashboardController extends Controller
         $omzetProdukSemuaWaktu = $omzetKotorSemuaWaktu;
         $jumlahPesananLunasSelesai = (clone $pesananLunasSelesaiSemuaWaktu)->count();
 
-        // Breakdown Semua Waktu: COD vs Digital
         $idPesananCodSemuaWaktu = (clone $pesananLunasSelesaiSemuaWaktu)
             ->where('metode_pembayaran', 'cod')
             ->select('id_pesanan');
@@ -117,7 +115,7 @@ class DashboardController extends Controller
             ->where('metode_pembayaran', '!=', 'cod')
             ->sum('biaya_layanan');
 
-        // Biaya layanan Rp 1.500/checkout dibayar oleh pembeli; omzet produk UMKM utuh 100%.
+        // Biaya layanan Rp 1.500/checkout ditanggung pembeli; omzet produk UMKM tetap utuh.
         $saldoDigitalBersih = max(0, $omzetDigitalSemuaWaktu);
         $saldoDigitalSiapCair = $saldoDigitalBersih;
         $sisaKewajibanCod = 0;
