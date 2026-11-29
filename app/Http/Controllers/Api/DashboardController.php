@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\PenarikanSaldo;
 use App\Models\Pesanan;
 use App\Models\Produk;
 use App\Support\ApiResponse;
@@ -116,8 +117,9 @@ class DashboardController extends Controller
             ->sum('biaya_layanan');
 
         // Biaya layanan Rp 1.500/checkout ditanggung pembeli; omzet produk UMKM tetap utuh.
-        $saldoDigitalBersih = max(0, $omzetDigitalSemuaWaktu);
-        $saldoDigitalSiapCair = $saldoDigitalBersih;
+        $ringkasanSaldo = PenarikanSaldo::hitungSaldoUmkm($idUmkm, $omzetDigitalSemuaWaktu);
+        $saldoDigitalBersih = $ringkasanSaldo['omzet_digital'];
+        $saldoDigitalSiapCair = $ringkasanSaldo['saldo_tersedia'];
         $sisaKewajibanCod = 0;
 
         $data = [

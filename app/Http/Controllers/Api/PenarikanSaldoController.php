@@ -51,10 +51,10 @@ class PenarikanSaldoController extends Controller
 
         // Validasi input
         $nominal = (int) $request->input('nominal', 0);
-        if ($nominal < 10000) {
+        if ($nominal < PenarikanSaldo::MINIMAL_PENARIKAN) {
             return response()->json([
                 'sukses' => false,
-                'pesan'  => 'Nominal minimal penarikan adalah Rp 10.000',
+                'pesan'  => 'Nominal minimal penarikan adalah Rp ' . number_format(PenarikanSaldo::MINIMAL_PENARIKAN, 0, ',', '.'),
             ], 422);
         }
 
@@ -77,8 +77,9 @@ class PenarikanSaldoController extends Controller
             ], 422);
         }
 
-        // Hitung saldo tersedia (omzet digital selesai - yang sudah dicairkan)
-        $saldoTersedia = $this->hitungSaldoTersedia($idUmkm);
+        // Hitung saldo tersedia (omzet digital lunas selesai - yang sudah/sedang dicairkan)
+        $saldoInfo = PenarikanSaldo::hitungSaldoUmkm($idUmkm);
+        $saldoTersedia = $saldoInfo['saldo_tersedia'];
         if ($nominal > $saldoTersedia) {
             return response()->json([
                 'sukses' => false,
@@ -115,53 +116,23 @@ class PenarikanSaldoController extends Controller
     public function saldo(Request $request): JsonResponse
     {
         $umkm = $request->user();
-        $idUmkm = $umkm->id_umkm;
+        $idUmkm = (int) $umkm->id_umkm;
 
-        $saldoTersedia   = $this->hitungSaldoTersedia($idUmkm);
-        $sedangDiajukan  = (int) PenarikanSaldo::where('id_umkm', $idUmkm)
-            ->whereIn('status', ['menunggu', 'diproses'])
-            ->sum('nominal');
-        $totalDicairkan  = (int) PenarikanSaldo::where('id_umkm', $idUmkm)
-            ->where('status', 'selesai')
-            ->sum('nominal');
+        $saldoInfo       = PenarikanSaldo::hitungSaldoUmkm($idUmkm);
         $rekeningLengkap = !empty($umkm->no_rekening) && !empty($umkm->bank_nama);
 
         return response()->json([
             'sukses' => true,
             'data' => [
-                'saldo_tersedia'    => $saldoTersedia,
-                'sedang_diajukan'   => $sedangDiajukan,
-                'total_dicairkan'   => $totalDicairkan,
+                'saldo_tersedia'    => $saldoInfo['saldo_tersedia'],
+                'sedang_diajukan'   => $saldoInfo['sedang_diajukan'],
+                'total_dicairkan'   => $saldoInfo['total_dicairkan'],
+                'minimal_penarikan' => PenarikanSaldo::MINIMAL_PENARIKAN,
                 'rekening_lengkap'  => $rekeningLengkap,
                 'bank_nama'         => $umkm->bank_nama,
                 'no_rekening'       => $umkm->no_rekening,
                 'atas_nama'         => $umkm->atas_nama,
             ],
         ]);
-    }
-
-    /**
-     * Hitung saldo yang bisa ditarik:
-     * omzet digital selesai - total yang sudah selesai dicairkan - yang sedang diproses
-     */
-    private function hitungSaldoTersedia(int $idUmkm): int
-    {
-        // Omzet digital dari pesanan selesai
-        $pesananSelesaiDigital = DB::table('pesanan')
-            ->where('id_umkm', $idUmkm)
-            ->where('status_pesanan', 'selesai')
-            ->where('metode_pembayaran', '!=', 'cod')
-            ->select('id_pesanan');
-
-        $omzetDigital = (int) DB::table('detail_pesanan')
-            ->whereIn('id_pesanan', $pesananSelesaiDigital)
-            ->sum('subtotal');
-
-        // Total yang sudah/sedang dicairkan
-        $totalDicairkan = (int) PenarikanSaldo::where('id_umkm', $idUmkm)
-            ->whereIn('status', ['menunggu', 'diproses', 'selesai'])
-            ->sum('nominal');
-
-        return max(0, $omzetDigital - $totalDicairkan);
     }
 }
