@@ -245,6 +245,23 @@
             };
             tocList.addEventListener('scroll', checkTocScroll, { passive: true });
             checkTocScroll();
+
+            // Block semua event pointer/touch dari PageFlip agar scroll daftar isi bisa jalan
+            // StPageFlip dengerin mousedown/touchstart di root-nya (canvas atau div), jadi kita
+            // harus stopPropagation sebelum event naik ke sana.
+            ['mousedown', 'mousemove', 'mouseup',
+             'touchstart', 'touchmove', 'touchend', 'touchcancel',
+             'pointerdown', 'pointermove', 'pointerup', 'pointercancel'
+            ].forEach(function (evName) {
+                tocList.addEventListener(evName, function (e) {
+                    e.stopPropagation();
+                }, { passive: evName.startsWith('touch') || evName.startsWith('pointer') });
+            });
+
+            // Pastikan wheel scroll juga tidak diambil alih
+            tocList.addEventListener('wheel', function (e) {
+                e.stopPropagation();
+            }, { passive: true });
         }
 
         applyState(0);
