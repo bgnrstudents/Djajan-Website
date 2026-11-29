@@ -157,6 +157,17 @@
                         </li>
 
 
+                        <li>
+                            <a href="{{ route('admin.penarikan.index') }}" aria-label="Pencairan Saldo" title="Pencairan Saldo" @if(request()->routeIs('admin.penarikan.*')) aria-current="page" @endif class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.penarikan.*') ? 'bg-djajan-primary text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                                </svg>
+                                <span class="sidebar-nav-label">Pencairan Saldo</span>
+                            </a>
+                        </li>
+
+
                     </ul>
                 </div>
 
