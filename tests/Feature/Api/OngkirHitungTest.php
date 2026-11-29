@@ -353,4 +353,73 @@ class OngkirHitungTest extends TestCase
             'biaya_pengantaran' => 5000,
         ]);
     }
+
+    public function test_skema_ongkir_per_km_kelipatan_ditentukan_umkm(): void
+    {
+        $umkmPerKm = Umkm::create([
+            'nama_usaha' => 'Warung Kelipatan KM',
+            'id_pelanggan' => $this->pelanggan->id_pelanggan,
+            'alamat' => 'Alun-alun Jember',
+            'latitude' => -8.172400,
+            'longitude' => 113.700700,
+            'toko_aktif' => true,
+            'kurir_warga_aktif' => true,
+            'radius_gratis_km' => 0,
+            'jarak_maksimal_km' => 10.0,
+            'biaya_pengantaran' => 0,
+            'tarif_per_km' => 3000,
+        ]);
+
+        // Jarak ~0.3 km -> ceil(0.3) = 1 km * Rp 3.000 = Rp 3.000
+        $res1Km = $this->actingAs($this->pelanggan, 'sanctum')
+            ->postJson('/api/ongkir_hitung', [
+                'id_umkm' => $umkmPerKm->id_umkm,
+                'metode_pengiriman' => 'kurir',
+                'latitude' => -8.174000,
+                'longitude' => 113.701000,
+            ]);
+        $res1Km->assertStatus(200)
+            ->assertJson([
+                'sukses' => true,
+                'data' => [
+                    'biaya_ongkir' => 3000,
+                    'gratis' => false,
+                ],
+            ]);
+
+        // Jarak ~1.8 km -> ceil(1.8) = 2 km * Rp 3.000 = Rp 6.000
+        $res2Km = $this->actingAs($this->pelanggan, 'sanctum')
+            ->postJson('/api/ongkir_hitung', [
+                'id_umkm' => $umkmPerKm->id_umkm,
+                'metode_pengiriman' => 'kurir',
+                'latitude' => -8.188000,
+                'longitude' => 113.705000,
+            ]);
+        $res2Km->assertStatus(200)
+            ->assertJson([
+                'sukses' => true,
+                'data' => [
+                    'biaya_ongkir' => 6000,
+                    'gratis' => false,
+                ],
+            ]);
+        $this->assertStringContainsString('3.000/km', $res2Km->json('data.pesan'));
+
+        // Simpan tarif_per_km lewat API
+        $saveRes = $this->actingAs($umkmPerKm, 'sanctum')
+            ->postJson('/api/ongkir_simpan', [
+                'radius_gratis_km' => 0,
+                'jarak_maksimal_km' => 12.0,
+                'biaya_pengantaran' => 0,
+                'tarif_per_km' => 4000,
+                'zona' => [],
+            ]);
+        $saveRes->assertStatus(200)
+            ->assertJson([
+                'sukses' => true,
+                'data' => [
+                    'tarif_per_km' => 4000,
+                ],
+            ]);
+    }
 }

@@ -1662,8 +1662,21 @@ class CheckoutController extends Controller
             ];
         }
 
-        // Fallback jika UMKM belum mengatur zona bertingkat tetapi memiliki tarif pengantaran
+        // Fallback jika UMKM belum mengatur zona bertingkat tetapi memiliki tarif per-km atau tarif flat
         if ($umkm->zonaOngkir()->doesntExist()) {
+            $tarifPerKm = max(0, (int) ($umkm->tarif_per_km ?? 0));
+            if ($tarifPerKm > 0) {
+                $kmMultiplier = max(1, (int) ceil($distance));
+                $fee = $kmMultiplier * $tarifPerKm;
+                return [
+                    'jarak_km' => $distance,
+                    'biaya_ongkir' => $fee,
+                    'gratis' => false,
+                    'zona_ongkir_id' => null,
+                    'pesan' => 'Tarif Rp ' . number_format($tarifPerKm, 0, ',', '.') . '/km (' . $kmMultiplier . ' km)',
+                ];
+            }
+
             $flatFee = max(0, (int) ($umkm->biaya_pengantaran ?? 0));
             if ($flatFee <= 0) {
                 // Skema tarif kurir warga dinamis: Rp 3.000 (0-1 km) + Rp 1.500/km berikutnya

@@ -39,7 +39,7 @@ class ProfilController extends Controller
             'no_telp_usaha',
             'bank_kode', 'bank_nama', 'no_rekening', 'atas_nama', 'skema_po',
         ];
-        $kolomAngka   = ['biaya_pengantaran'];
+        $kolomAngka   = ['biaya_pengantaran', 'tarif_per_km'];
         $kolomBoolean = ['toko_aktif', 'cod_aktif', 'pickup_aktif', 'kurir_warga_aktif'];
         $umkm->transfer_bank_aktif = false;
 
@@ -128,6 +128,9 @@ class ProfilController extends Controller
         $biayaPengantaran = $request->has('biaya_pengantaran')
             ? max(0, (int) $request->input('biaya_pengantaran'))
             : null;
+        $tarifPerKm = $request->has('tarif_per_km')
+            ? max(0, (int) $request->input('tarif_per_km'))
+            : null;
 
         if ($request->has('latitude')) {
             $umkm->latitude = $request->input('latitude') !== null
@@ -164,11 +167,14 @@ class ProfilController extends Controller
             return $this->gagal('Jarak maksimal harus sama dengan akhir zona terakhir.', 400);
         }
 
-        DB::transaction(function () use ($umkm, $radiusGratis, $jarakMaksimal, $normalZona, $biayaPengantaran): void {
+        DB::transaction(function () use ($umkm, $radiusGratis, $jarakMaksimal, $normalZona, $biayaPengantaran, $tarifPerKm): void {
             $umkm->radius_gratis_km = $radiusGratis;
             $umkm->jarak_maksimal_km = $jarakMaksimal;
             if ($biayaPengantaran !== null) {
                 $umkm->biaya_pengantaran = $biayaPengantaran;
+            }
+            if ($tarifPerKm !== null) {
+                $umkm->tarif_per_km = $tarifPerKm;
             }
             $umkm->save();
             UmkmZonaOngkir::where('id_umkm', $umkm->id_umkm)->delete();

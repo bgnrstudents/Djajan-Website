@@ -21,7 +21,7 @@ class Umkm extends Authenticatable
         'no_telp_usaha', 'email_usaha', 'password', 'foto_profil', 'status_verifikasi',
         'toko_aktif', 'transfer_bank_aktif', 'bank_kode', 'bank_nama', 'no_rekening',
         'atas_nama', 'cod_aktif', 'skema_po', 'pickup_aktif', 'kurir_warga_aktif',
-        'biaya_pengantaran', 'latitude', 'longitude', 'radius_gratis_km', 'jarak_maksimal_km',
+        'biaya_pengantaran', 'tarif_per_km', 'latitude', 'longitude', 'radius_gratis_km', 'jarak_maksimal_km',
     ];
 
     protected $hidden = ['password'];
@@ -35,6 +35,7 @@ class Umkm extends Authenticatable
             'pickup_aktif' => 'boolean',
             'kurir_warga_aktif' => 'boolean',
             'biaya_pengantaran' => 'integer',
+            'tarif_per_km' => 'integer',
             'latitude' => 'float',
             'longitude' => 'float',
             'radius_gratis_km' => 'float',
@@ -110,6 +111,7 @@ class Umkm extends Authenticatable
             'pickup_aktif'        => (bool) $this->pickup_aktif,
             'kurir_warga_aktif'   => (bool) $this->kurir_warga_aktif,
             'biaya_pengantaran'   => (int) $this->biaya_pengantaran,
+            'tarif_per_km'        => (int) ($this->tarif_per_km ?? 0),
             'latitude'            => $this->latitude !== null ? (float) $this->latitude : null,
             'longitude'           => $this->longitude !== null ? (float) $this->longitude : null,
             'radius_gratis_km'    => (float) ($this->radius_gratis_km ?? 0),
