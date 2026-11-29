@@ -235,6 +235,18 @@
             });
         }
 
+        // Scroll-hint fade di bawah daftar isi
+        var tocList = document.getElementById('mb-toc-list');
+        if (tocList) {
+            var tocWrap = tocList.parentElement;
+            var checkTocScroll = function () {
+                var atBottom = tocList.scrollHeight - tocList.scrollTop - tocList.clientHeight < 4;
+                if (tocWrap) tocWrap.classList.toggle('at-bottom', atBottom);
+            };
+            tocList.addEventListener('scroll', checkTocScroll, { passive: true });
+            checkTocScroll();
+        }
+
         applyState(0);
     } catch (err) {
         fail(err && err.message ? err.message : String(err));

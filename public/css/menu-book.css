@@ -321,10 +321,35 @@ html.js:not(.mb-failed) #product-classic[data-has-book] { display: none; }
 .mb-h2 { font-family: 'Lora', Georgia, serif; font-weight: 600; font-size: max(20px, 8cqw); color: var(--mb-ink); margin: 6cqw 0 0; line-height: 1.12; letter-spacing: -.01em; }
 .mb-h2::after { content: ""; display: block; width: 14cqw; height: 1.5px; background: var(--mb-green); margin-top: 3.4cqw; opacity: .6; }
 .mb-lead { margin: 3cqw 0 0; font-size: max(11px, 3.3cqw); line-height: 1.65; color: var(--mb-muted); }
-.mb-toc { list-style: none; padding: 0; margin: 5cqw 0 0; display: flex; flex-direction: column; gap: .6cqw; }
+.mb-toc {
+    list-style: none; padding: 0; margin: 3.5cqw 0 0;
+    display: flex; flex-direction: column; gap: 0;
+    overflow-y: auto;
+    max-height: 56cqw;          /* cukup ~8-9 item, sisanya scroll */
+    overscroll-behavior: contain;
+    /* Scrollbar halus sesuai tema buku */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15, 98, 63, .35) transparent;
+}
+.mb-toc::-webkit-scrollbar { width: 3px; }
+.mb-toc::-webkit-scrollbar-track { background: transparent; }
+.mb-toc::-webkit-scrollbar-thumb { background: rgba(15, 98, 63, .35); border-radius: 99px; }
+.mb-toc::-webkit-scrollbar-thumb:hover { background: rgba(15, 98, 63, .6); }
+/* Fade-out bawah sebagai hint scroll — dihapus saat mencapai batas bawah via JS */
+.mb-toc-wrap { position: relative; }
+.mb-toc-wrap::after {
+    content: ""; pointer-events: none;
+    position: absolute; bottom: 0; left: 0; right: 3px;
+    height: 2.8cqw;
+    background: linear-gradient(to top, rgba(255,255,255,.95), transparent);
+    border-radius: 0 0 2px 2px;
+    opacity: 1; transition: opacity .2s;
+}
+.mb-toc-wrap.at-bottom::after { opacity: 0; }
 .mb-toc button {
     width: 100%; display: flex; align-items: center; gap: 2cqw; text-align: left; cursor: pointer;
-    background: none; border: 0; padding: 1.9cqw 0; color: inherit; font: inherit;
+    background: none; border: 0; padding: 1.5cqw 0.5cqw 1.5cqw 0; color: inherit; font: inherit;
+    border-bottom: 1px solid rgba(15, 98, 63, .08);
 }
 .mb-toc button > * { pointer-events: none; }
 .mb-toc .mb-mini { width: 6.8cqw; height: 6.8cqw; }
