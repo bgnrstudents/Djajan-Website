@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\UmkmController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\PenarikanSaldoController as AdminPenarikanController;
 use App\Models\Umkm;
 use App\Models\Produk;
 use Illuminate\Support\Facades\File;
@@ -84,6 +85,16 @@ Route::middleware(['auth', 'administrator'])
 
         Route::delete('/umkm/{umkm}', [UmkmController::class, 'destroy'])
             ->name('umkm.destroy');
+
+        // Pencairan saldo UMKM
+        Route::get('/penarikan', [AdminPenarikanController::class, 'index'])
+            ->name('penarikan.index');
+        Route::post('/penarikan/{penarikan}/konfirmasi', [AdminPenarikanController::class, 'konfirmasi'])
+            ->name('penarikan.konfirmasi');
+        Route::post('/penarikan/{penarikan}/tolak', [AdminPenarikanController::class, 'tolak'])
+            ->name('penarikan.tolak');
+        Route::post('/penarikan/{penarikan}/proses', [AdminPenarikanController::class, 'proses'])
+            ->name('penarikan.proses');
 
         Route::get('/products', [ProductController::class, 'index'])
             ->name('products.index');

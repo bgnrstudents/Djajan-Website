@@ -5,8 +5,7 @@ namespace App\Models;
 use App\Support\UploadFoto;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;use Laravel\Sanctum\HasApiTokens;
 
 class Umkm extends Authenticatable
 {
@@ -75,6 +74,11 @@ class Umkm extends Authenticatable
     public function ulasan(): HasMany
     {
         return $this->hasMany(UlasanPesanan::class, 'id_umkm', 'id_umkm');
+    }
+
+    public function penarikanSaldo(): HasMany
+    {
+        return $this->hasMany(PenarikanSaldo::class, 'id_umkm', 'id_umkm');
     }
 
     public function urlFotoProfil(): ?string

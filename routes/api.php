@@ -70,6 +70,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/pesanan/ongkir_hitung', [\App\Http\Controllers\Api\CheckoutController::class, 'hitungOngkir'])->middleware('role:pelanggan');
 
     Route::get('/ringkasan', [DashboardController::class, 'ringkasan'])->middleware('role:umkm');
+
+    // Penarikan saldo UMKM
+    Route::get('/penarikan/saldo', [\App\Http\Controllers\Api\PenarikanSaldoController::class, 'saldo'])->middleware('role:umkm');
+    Route::get('/penarikan/riwayat', [\App\Http\Controllers\Api\PenarikanSaldoController::class, 'riwayat'])->middleware('role:umkm');
+    Route::post('/penarikan/ajukan', [\App\Http\Controllers\Api\PenarikanSaldoController::class, 'ajukan'])->middleware('role:umkm');
 });
 
 Route::post('/pesanan/midtrans/callback', [\App\Http\Controllers\Api\CheckoutController::class, 'callback']);
