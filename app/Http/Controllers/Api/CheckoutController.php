@@ -484,7 +484,7 @@ class CheckoutController extends Controller
             $sisaBayar = 0;
         }
 
-        $orderId = $this->buildOrderId();
+        $orderId = $this->buildOrderId($isPreOrder);
 
         $statusPesanan = 'po_baru';
         $statusPembayaran = $metodePembayaran === 'qris' ? 'pending' : 'bayar_di_tempat';
@@ -1022,7 +1022,7 @@ class CheckoutController extends Controller
                     : '';
 
                 $order = Pesanan::create([
-                    'id_pesanan' => $this->buildOrderId(),
+                    'id_pesanan' => $this->buildOrderId($isPreOrderEntry),
                     'id_checkout' => $checkoutId,
                     'id_pelanggan' => $pelanggan->id_pelanggan,
                     'id_umkm' => $entry['umkmId'],
@@ -1517,12 +1517,13 @@ class CheckoutController extends Controller
         Pesanan::where('id_checkout', $group->id_checkout)->update($changes);
     }
 
-    private function buildOrderId(): string
+    private function buildOrderId(bool $isPreOrder = true): string
     {
-        $date = now()->format('Ymd');
+        $date   = now()->format('Ymd');
         $random = strtoupper(Str::random(6));
+        $prefix = $isPreOrder ? 'PO' : 'RD';
 
-        return 'PO-' . $date . '-' . $random;
+        return $prefix . '-' . $date . '-' . $random;
     }
 
     public function hitungOngkir(Request $request): JsonResponse

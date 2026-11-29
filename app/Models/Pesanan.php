@@ -12,7 +12,7 @@ class Pesanan extends Model
     protected $table = 'pesanan';
     protected $primaryKey = 'id_pesanan';
 
-    // PK-nya string (mis. "PO-20260915"), bukan angka auto-increment.
+    // PK-nya string (mis. "PO-20261129-XXXXXX" untuk pre-order, "RD-20261129-XXXXXX" untuk ready), bukan angka auto-increment.
     public $incrementing = false;
     protected $keyType = 'string';
 
