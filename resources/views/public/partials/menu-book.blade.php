@@ -155,7 +155,11 @@
                         <div class="mb-page">
                             <div class="mb-paper">
                                 <div class="mb-head"><span class="mb-cat">Djajan</span></div>
-                                <h3 class="mb-h2">Daftar Isi@if($tocTotal > 1) <span style="font-size:.5em;opacity:.45;font-family:Inter,sans-serif;font-weight:500"> {{ $tocIndex + 1 }}/{{ $tocTotal }}</span>@endif</h3>
+                                <h3 class="mb-h2">Daftar Isi
+                                    @if ($tocTotal > 1)
+                                        <span style="font-size:.5em;opacity:.45;font-family:Inter,sans-serif;font-weight:500">{{ $tocIndex + 1 }}/{{ $tocTotal }}</span>
+                                    @endif
+                                </h3>
                                 <p class="mb-lead">Pilih UMKM untuk langsung menuju halamannya.</p>
                                 <ul class="mb-toc">
                                     @foreach($tocChunk as $ch)
