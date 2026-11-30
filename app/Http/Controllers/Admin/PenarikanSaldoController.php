@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\PenarikanSaldo;
 use App\Models\Umkm;
+use App\Support\UploadFoto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -45,12 +46,28 @@ class PenarikanSaldoController extends Controller
             return back()->with('error', 'Request ini sudah selesai atau ditolak.');
         }
 
-        $catatan = $request->input('catatan_admin');
+        $request->validate([
+            'catatan_admin'  => 'nullable|string|max:255',
+            'bukti_transfer' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+        ], [
+            'bukti_transfer.image' => 'Bukti transfer harus berupa file gambar.',
+            'bukti_transfer.mimes' => 'Format bukti transfer harus JPG, PNG, atau WEBP.',
+            'bukti_transfer.max'   => 'Ukuran bukti transfer maksimal 5 MB.',
+        ]);
 
-        DB::transaction(function () use ($penarikan, $catatan) {
+        $catatan = $request->input('catatan_admin');
+        $buktiTransfer = $penarikan->bukti_transfer;
+
+        if ($request->hasFile('bukti_transfer')) {
+            UploadFoto::hapus($penarikan->bukti_transfer, 'bukti_transfer');
+            $buktiTransfer = UploadFoto::simpan($request, 'bukti_transfer', 'bukti_transfer', 'bukti');
+        }
+
+        DB::transaction(function () use ($penarikan, $catatan, $buktiTransfer) {
             $penarikan->update([
                 'status'            => 'selesai',
                 'catatan_admin'     => $catatan,
+                'bukti_transfer'    => $buktiTransfer,
                 'dikonfirmasi_pada' => now(),
             ]);
         });

@@ -58,6 +58,15 @@
         <p class="text-sm font-medium text-red-800">{{ session('error') }}</p>
     </div>
     @endif
+    @if($errors->any())
+    <div class="p-4 border-b border-gray-100 bg-red-50/60">
+        <ul class="list-disc list-inside text-sm font-medium text-red-800 space-y-0.5">
+            @foreach($errors->all() as $err)
+                <li>{{ $err }}</li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
 
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
@@ -142,6 +151,15 @@
                                 Tolak
                             </button>
                         </div>
+                        @elseif($item->urlBuktiTransfer())
+                            <button type="button"
+                                onclick="bukaModalPenarikan('modal-bukti-{{ $item->id }}')"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                                Lihat Bukti
+                            </button>
                         @else
                             <span class="text-xs text-gray-400">—</span>
                         @endif
@@ -179,8 +197,8 @@
          onclick="if(event.target === this) tutupModalPenarikan(this.id)"
          style="backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);"
          class="fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/50 backdrop-blur-md p-4 transition-opacity duration-200">
-        <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 overflow-hidden">
-            <form action="{{ route('admin.penarikan.konfirmasi', $item) }}" method="POST" class="p-6 space-y-5">
+        <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 overflow-hidden max-h-[90vh] overflow-y-auto">
+            <form action="{{ route('admin.penarikan.konfirmasi', $item) }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-5">
                 @csrf
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-center gap-3">
@@ -217,6 +235,17 @@
                     <div class="flex justify-between gap-4">
                         <span class="text-gray-500">Bank</span>
                         <span class="font-medium text-gray-900 text-right">{{ $item->bank_nama ?? '-' }} (a.n. {{ $item->atas_nama ?? '-' }})</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-semibold text-gray-700 block mb-1.5">Bukti Transfer (opsional)</label>
+                    <input type="file" name="bukti_transfer" accept="image/jpeg,image/png,image/webp"
+                        onchange="previewBuktiTransfer(this, 'preview-bukti-{{ $item->id }}')"
+                        class="w-full box-border text-xs text-gray-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 border border-gray-300 rounded-xl p-1.5 cursor-pointer">
+                    <p class="text-[11px] text-gray-400 mt-1">Format JPG, PNG, atau WEBP (maks. 5 MB). Akan tampil di aplikasi UMKM.</p>
+                    <div id="preview-bukti-{{ $item->id }}" class="hidden mt-2.5 rounded-xl border border-gray-200 bg-gray-50 p-2">
+                        <img src="" alt="Preview bukti transfer" class="max-h-44 w-full object-contain rounded-lg">
                     </div>
                 </div>
 
@@ -289,6 +318,39 @@
         </div>
     </div>
     @endif
+    @if($item->urlBuktiTransfer())
+    <div id="modal-bukti-{{ $item->id }}"
+         role="dialog"
+         aria-modal="true"
+         onclick="if(event.target === this) tutupModalPenarikan(this.id)"
+         style="backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);"
+         class="fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/60 backdrop-blur-md p-4 transition-opacity duration-200">
+        <div class="w-full max-w-lg rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 overflow-hidden">
+            <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-gray-100">
+                <div>
+                    <h3 class="text-base font-bold text-gray-900">Bukti Transfer Pencairan</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">{{ $item->umkm->nama_usaha ?? '-' }} &middot; Rp {{ number_format($item->nominal, 0, ',', '.') }}</p>
+                </div>
+                <button type="button" onclick="tutupModalPenarikan('modal-bukti-{{ $item->id }}')"
+                    aria-label="Tutup"
+                    class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors">
+                    &times;
+                </button>
+            </div>
+            <div class="p-5 bg-gray-50 flex items-center justify-center">
+                <img src="{{ $item->urlBuktiTransfer() }}" alt="Bukti transfer {{ $item->umkm->nama_usaha ?? '' }}"
+                    class="max-h-[65vh] w-auto rounded-xl object-contain shadow-sm border border-gray-200 bg-white">
+            </div>
+            <div class="px-6 py-4 flex items-center justify-between gap-3 border-t border-gray-100 text-xs text-gray-500">
+                <span>{{ $item->bank_nama ?? '-' }} &middot; {{ $item->no_rekening ?? '-' }}</span>
+                <a href="{{ $item->urlBuktiTransfer() }}" target="_blank" rel="noopener"
+                    class="font-semibold text-emerald-600 hover:text-emerald-700 hover:underline">
+                    Buka Gambar Penuh &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+    @endif
 @endforeach
 
 <script>
@@ -306,9 +368,26 @@ function tutupModalPenarikan(id) {
     el.classList.remove('flex');
     document.body.style.overflow = '';
 }
+function previewBuktiTransfer(input, previewId) {
+    const wrap = document.getElementById(previewId);
+    if (!wrap) return;
+    const img = wrap.querySelector('img');
+    const file = input.files && input.files[0];
+    if (!file) {
+        wrap.classList.add('hidden');
+        if (img) img.removeAttribute('src');
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        if (img) img.src = e.target.result;
+        wrap.classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+}
 document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-        document.querySelectorAll('[id^="modal-konfirmasi-"], [id^="modal-tolak-"]').forEach(function (el) {
+        document.querySelectorAll('[id^="modal-konfirmasi-"], [id^="modal-tolak-"], [id^="modal-bukti-"]').forEach(function (el) {
             el.classList.add('hidden');
             el.classList.remove('flex');
         });

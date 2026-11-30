@@ -807,24 +807,28 @@
 
     $orderSteps = [
         [
-            'number' => '1',
+            'number' => '01',
             'title' => 'Pilih menu',
             'description' => 'Jelajahi menu dari berbagai UMKM Desa Kreyongan Atas, lengkap dengan foto dan harga.',
+            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />',
         ],
         [
-            'number' => '2',
+            'number' => '02',
             'title' => 'Tentukan jumlah',
             'description' => 'Isi jumlah sesuai kebutuhan acara. Menu Pre-Order mencantumkan minimal pesanan dan waktu pengerjaan.',
+            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />',
         ],
         [
-            'number' => '3',
+            'number' => '03',
             'title' => 'Ambil atau antar',
             'description' => 'Pilih ambil sendiri atau pengantaran, sesuai opsi yang disediakan masing-masing UMKM.',
+            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />',
         ],
         [
-            'number' => '4',
+            'number' => '04',
             'title' => 'Bayar dan pantau',
             'description' => 'Selesaikan pembayaran lewat metode yang tersedia, lalu pantau status pesanan dari aplikasi.',
+            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />',
         ],
     ];
 
@@ -1049,41 +1053,65 @@
         </div>
 
         {{-- Blok 3: 4 Langkah Cara Pesan & Cocok Untuk --}}
-        <div id="cara-pesan" class="mt-20 lg:mt-24">
-            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach($orderSteps as $step)
-                    <div class="rounded-2xl border border-gray-200/90 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#B7D6C2] hover:shadow-md rv">
-                        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0F623F] text-xs font-bold text-white">
-                            {{ $step['number'] }}
+        <div id="cara-pesan" class="mt-24 border-t border-gray-200/80 pt-16 lg:mt-28 lg:pt-20">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between rv">
+                <div class="max-w-xl">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F623F]">Cara Pesan</span>
+                    <h3 class="mt-2 font-display text-2xl font-bold leading-[1.16] tracking-tight text-[#111827] sm:text-3xl">
+                        Empat langkah mudah,<br class="hidden sm:inline">
+                        <span class="text-[#0F623F]">dari pilih menu hingga pesanan tiba.</span>
+                    </h3>
+                </div>
+                <p class="max-w-sm text-sm leading-relaxed text-[#6B7280]">
+                    Semua proses dilakukan langsung di aplikasi tanpa perlu chat bolak-balik.
+                </p>
+            </div>
+
+            <div class="relative mt-10">
+                <div class="pointer-events-none absolute left-10 right-10 top-11 hidden border-t border-dashed border-[#C6DFCF] lg:block" aria-hidden="true"></div>
+
+                <div class="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach($orderSteps as $step)
+                        <div class="group relative flex flex-col justify-between rounded-2xl border border-[#DDE8E1] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0F623F]/40 hover:shadow-md rv">
+                            <div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5EE] text-[#0F623F] transition-colors group-hover:bg-[#0F623F] group-hover:text-white">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            {!! $step['icon'] !!}
+                                        </svg>
+                                    </span>
+                                    <span class="font-display text-xl font-bold tracking-tight text-[#0F623F]/25 transition-colors group-hover:text-[#0F623F]/60">
+                                        {{ $step['number'] }}
+                                    </span>
+                                </div>
+
+                                <h4 class="mt-5 font-display text-base font-bold text-[#111827]">
+                                    {{ $step['title'] }}
+                                </h4>
+                                <p class="mt-2 text-xs leading-relaxed text-[#6B7280] sm:text-[13px]">
+                                    {{ $step['description'] }}
+                                </p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-5 rounded-2xl border border-[#DCE8E0] bg-[#F2F9F4] p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between rv">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="mr-1.5 text-xs font-bold uppercase tracking-wider text-[#0F623F]">Cocok untuk</span>
+                    @foreach($eventUseCases as $useCase)
+                        <span class="rounded-full border border-[#CFE3D5] bg-white px-3.5 py-1.5 text-xs font-medium text-[#1F2937]">
+                            {{ $useCase }}
                         </span>
-                        <h4 class="mt-4 font-display text-base font-bold text-[#111827]">
-                            {{ $step['title'] }}
-                        </h4>
-                        <p class="mt-2 text-xs leading-relaxed text-[#6B7280] sm:text-[13px]">
-                            {{ $step['description'] }}
-                        </p>
-                    </div>
-                @endforeach
-            </div>
+                    @endforeach
+                </div>
 
-            <div class="mt-10 flex flex-wrap items-center gap-2.5 rv">
-                <span class="mr-1 text-xs font-bold text-[#111827]">Cocok untuk</span>
-                @foreach($eventUseCases as $useCase)
-                    <span class="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-medium text-[#4B5563]">
-                        {{ $useCase }}
-                    </span>
-                @endforeach
-            </div>
-
-            <div class="mt-7 flex flex-wrap items-center gap-3 rv">
-                <a href="#produk" class="group inline-flex items-center gap-2.5 rounded-full bg-[#0F623F] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0F623F]/20 transition-all duration-300 hover:bg-[#0A4A2F]">
-                    Lihat Menu
+                <a href="#cta" class="group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-[#0F623F] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#0F623F]/20 transition-all duration-300 hover:bg-[#0A4A2F]">
+                    Pesan lewat aplikasi
                     <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
-                </a>
-                <a href="#cta" class="inline-flex items-center justify-center rounded-full border border-[#D5DDD8] bg-white px-6 py-3 text-sm font-semibold text-[#111827] transition-colors hover:border-[#0F623F] hover:text-[#0F623F]">
-                    Pesan lewat aplikasi
                 </a>
             </div>
         </div>

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\UploadFoto;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
@@ -53,22 +54,29 @@ class PenarikanSaldo extends Model
         };
     }
 
+    public function urlBuktiTransfer(): ?string
+    {
+        return UploadFoto::url($this->bukti_transfer, 'bukti_transfer');
+    }
+
     public function keFormatJson(): array
     {
         return [
-            'id'                => $this->id,
-            'nominal'           => (int) $this->nominal,
-            'status'            => $this->status,
-            'label_status'      => $this->labelStatus(),
-            'catatan_umkm'      => $this->catatan_umkm,
-            'catatan_admin'     => $this->catatan_admin,
-            'bank_kode'         => $this->bank_kode,
-            'bank_nama'         => $this->bank_nama,
-            'no_rekening'       => $this->no_rekening,
-            'atas_nama'         => $this->atas_nama,
-            'dikonfirmasi_pada' => $this->dikonfirmasi_pada?->toIso8601String(),
-            'dibuat_pada'       => $this->created_at?->toIso8601String(),
-            'diperbarui_pada'   => $this->updated_at?->toIso8601String(),
+            'id'                 => $this->id,
+            'nominal'            => (int) $this->nominal,
+            'status'             => $this->status,
+            'label_status'       => $this->labelStatus(),
+            'catatan_umkm'       => $this->catatan_umkm,
+            'catatan_admin'      => $this->catatan_admin,
+            'bukti_transfer'     => $this->bukti_transfer,
+            'bukti_transfer_url' => $this->urlBuktiTransfer(),
+            'bank_kode'          => $this->bank_kode,
+            'bank_nama'          => $this->bank_nama,
+            'no_rekening'        => $this->no_rekening,
+            'atas_nama'          => $this->atas_nama,
+            'dikonfirmasi_pada'  => $this->dikonfirmasi_pada?->toIso8601String(),
+            'dibuat_pada'        => $this->created_at?->toIso8601String(),
+            'diperbarui_pada'    => $this->updated_at?->toIso8601String(),
         ];
     }
 
