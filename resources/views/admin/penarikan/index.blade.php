@@ -151,15 +151,27 @@
                                 Tolak
                             </button>
                         </div>
-                        @elseif($item->urlBuktiTransfer())
-                            <button type="button"
-                                onclick="bukaModalPenarikan('modal-bukti-{{ $item->id }}')"
-                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
-                                </svg>
-                                Lihat Bukti
-                            </button>
+                        @elseif($item->status === 'selesai')
+                            <div class="flex items-center justify-end gap-2">
+                                @if($item->urlBuktiTransfer())
+                                <button type="button"
+                                    onclick="bukaModalPenarikan('modal-bukti-{{ $item->id }}')"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+                                    </svg>
+                                    Lihat Bukti
+                                </button>
+                                @endif
+                                <button type="button"
+                                    onclick="bukaModalPenarikan('modal-upload-bukti-{{ $item->id }}')"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    {{ $item->urlBuktiTransfer() ? 'Ganti Bukti' : 'Upload Bukti' }}
+                                </button>
+                            </div>
                         @else
                             <span class="text-xs text-gray-400">—</span>
                         @endif
@@ -351,6 +363,55 @@
         </div>
     </div>
     @endif
+    @if($item->status === 'selesai')
+    <div id="modal-upload-bukti-{{ $item->id }}"
+         role="dialog"
+         aria-modal="true"
+         onclick="if(event.target === this) tutupModalPenarikan(this.id)"
+         style="backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);"
+         class="fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/50 backdrop-blur-md p-4 transition-opacity duration-200">
+        <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 overflow-hidden max-h-[90vh] overflow-y-auto">
+            <form action="{{ route('admin.penarikan.bukti', $item) }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-5">
+                @csrf
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <h3 class="text-base font-bold text-gray-900 leading-snug">
+                            {{ $item->urlBuktiTransfer() ? 'Ganti Bukti Transfer' : 'Upload Bukti Transfer' }}
+                        </h3>
+                        <p class="text-xs text-gray-500 mt-0.5">{{ $item->umkm->nama_usaha ?? '-' }} &middot; Rp {{ number_format($item->nominal, 0, ',', '.') }}</p>
+                    </div>
+                    <button type="button" onclick="tutupModalPenarikan('modal-upload-bukti-{{ $item->id }}')"
+                        aria-label="Tutup"
+                        class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors">
+                        &times;
+                    </button>
+                </div>
+
+                <div>
+                    <label class="text-xs font-semibold text-gray-700 block mb-1.5">File Gambar Bukti Transfer <span class="text-red-500">*</span></label>
+                    <input type="file" name="bukti_transfer" required accept="image/jpeg,image/png,image/webp"
+                        onchange="previewBuktiTransfer(this, 'preview-upload-bukti-{{ $item->id }}')"
+                        class="w-full box-border text-xs text-gray-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 border border-gray-300 rounded-xl p-1.5 cursor-pointer">
+                    <p class="text-[11px] text-gray-400 mt-1">Format JPG, PNG, atau WEBP (maks. 5 MB). Akan tampil di aplikasi UMKM.</p>
+                    <div id="preview-upload-bukti-{{ $item->id }}" class="hidden mt-2.5 rounded-xl border border-gray-200 bg-gray-50 p-2">
+                        <img src="" alt="Preview bukti transfer" class="max-h-48 w-full object-contain rounded-lg">
+                    </div>
+                </div>
+
+                <div class="flex gap-2.5 justify-end pt-1">
+                    <button type="button" onclick="tutupModalPenarikan('modal-upload-bukti-{{ $item->id }}')"
+                        class="px-4 py-2.5 text-sm font-medium rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2.5 text-sm rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 shadow-sm transition-colors">
+                        Simpan Bukti
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    @endif
 @endforeach
 
 <script>
@@ -387,7 +448,7 @@ function previewBuktiTransfer(input, previewId) {
 }
 document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-        document.querySelectorAll('[id^="modal-konfirmasi-"], [id^="modal-tolak-"], [id^="modal-bukti-"]').forEach(function (el) {
+        document.querySelectorAll('[id^="modal-konfirmasi-"], [id^="modal-tolak-"], [id^="modal-bukti-"], [id^="modal-upload-bukti-"]').forEach(function (el) {
             el.classList.add('hidden');
             el.classList.remove('flex');
         });

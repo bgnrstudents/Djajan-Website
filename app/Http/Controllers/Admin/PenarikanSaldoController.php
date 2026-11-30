@@ -49,19 +49,10 @@ class PenarikanSaldoController extends Controller
         $request->validate([
             'catatan_admin'  => 'nullable|string|max:255',
             'bukti_transfer' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
-        ], [
-            'bukti_transfer.image' => 'Bukti transfer harus berupa file gambar.',
-            'bukti_transfer.mimes' => 'Format bukti transfer harus JPG, PNG, atau WEBP.',
-            'bukti_transfer.max'   => 'Ukuran bukti transfer maksimal 5 MB.',
-        ]);
+        ], $this->pesanValidasiBukti());
 
         $catatan = $request->input('catatan_admin');
-        $buktiTransfer = $penarikan->bukti_transfer;
-
-        if ($request->hasFile('bukti_transfer')) {
-            UploadFoto::hapus($penarikan->bukti_transfer, 'bukti_transfer');
-            $buktiTransfer = UploadFoto::simpan($request, 'bukti_transfer', 'bukti_transfer', 'bukti');
-        }
+        $buktiTransfer = $this->simpanBuktiJikaAda($request, $penarikan);
 
         DB::transaction(function () use ($penarikan, $catatan, $buktiTransfer) {
             $penarikan->update([
@@ -74,6 +65,46 @@ class PenarikanSaldoController extends Controller
 
         return back()->with('sukses', "Pencairan Rp " . number_format($penarikan->nominal, 0, ',', '.') .
             " untuk {$penarikan->umkm->nama_usaha} berhasil dikonfirmasi.");
+    }
+
+    /**
+     * POST /admin/penarikan/{id}/bukti — unggah atau ganti bukti transfer untuk request selesai
+     */
+    public function uploadBukti(Request $request, PenarikanSaldo $penarikan)
+    {
+        if ($penarikan->status !== 'selesai') {
+            return back()->with('error', 'Bukti susulan hanya bisa diunggah untuk pencairan yang sudah selesai.');
+        }
+
+        $request->validate([
+            'bukti_transfer' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
+        ], array_merge($this->pesanValidasiBukti(), [
+            'bukti_transfer.required' => 'Pilih file gambar bukti transfer terlebih dahulu.',
+        ]));
+
+        $buktiTransfer = $this->simpanBuktiJikaAda($request, $penarikan);
+        $penarikan->update(['bukti_transfer' => $buktiTransfer]);
+
+        return back()->with('sukses', "Bukti transfer untuk {$penarikan->umkm->nama_usaha} berhasil disimpan.");
+    }
+
+    private function pesanValidasiBukti(): array
+    {
+        return [
+            'bukti_transfer.image' => 'Bukti transfer harus berupa file gambar.',
+            'bukti_transfer.mimes' => 'Format bukti transfer harus JPG, PNG, atau WEBP.',
+            'bukti_transfer.max'   => 'Ukuran bukti transfer maksimal 5 MB.',
+        ];
+    }
+
+    private function simpanBuktiJikaAda(Request $request, PenarikanSaldo $penarikan): ?string
+    {
+        if (!$request->hasFile('bukti_transfer')) {
+            return $penarikan->bukti_transfer;
+        }
+
+        UploadFoto::hapus($penarikan->bukti_transfer, 'bukti_transfer');
+        return UploadFoto::simpan($request, 'bukti_transfer', 'bukti_transfer', 'bukti');
     }
 
     /**

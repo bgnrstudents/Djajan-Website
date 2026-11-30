@@ -12,7 +12,7 @@ use App\Models\Produk;
 use Illuminate\Support\Facades\File;
 
 $serveUploadImage = function (string $folder, string $filename) {
-    abort_unless(in_array($folder, ['produk', 'profil'], true), 404);
+    abort_unless(in_array($folder, ['produk', 'profil', 'bukti_transfer'], true), 404);
 
     $path = public_path('uploads/' . $folder . '/' . basename($filename));
     abort_unless(File::isFile($path), 404);
@@ -95,6 +95,8 @@ Route::middleware(['auth', 'administrator'])
             ->name('penarikan.tolak');
         Route::post('/penarikan/{penarikan}/proses', [AdminPenarikanController::class, 'proses'])
             ->name('penarikan.proses');
+        Route::post('/penarikan/{penarikan}/bukti', [AdminPenarikanController::class, 'uploadBukti'])
+            ->name('penarikan.bukti');
 
         Route::get('/products', [ProductController::class, 'index'])
             ->name('products.index');
