@@ -769,25 +769,25 @@
         [
             'key' => 'beranda',
             'label' => 'Beranda',
-            'image' => asset('img/beranda.png'),
+            'image' => asset('img/beranda.jpeg'),
             'alt' => 'Tampilan Beranda aplikasi Djajan',
         ],
         [
             'key' => 'menu',
             'label' => 'Menu',
-            'image' => asset('img/menu.png'),
+            'image' => asset('img/menu.jpeg'),
             'alt' => 'Tampilan Menu UMKM di aplikasi Djajan',
         ],
         [
             'key' => 'pesanan',
             'label' => 'Pesanan',
-            'image' => asset('img/pesanan.png'),
+            'image' => asset('img/pesanan.jpeg'),
             'alt' => 'Tampilan Pesanan Saya di aplikasi Djajan',
         ],
         [
             'key' => 'pelacakan',
             'label' => 'Pelacakan',
-            'image' => asset('img/pelacakan.png'),
+            'image' => asset('img/pelacakan.jpeg'),
             'alt' => 'Tampilan Pelacakan Status Pesanan di aplikasi Djajan',
         ],
     ];

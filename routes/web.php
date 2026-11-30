@@ -30,11 +30,32 @@ Route::get('/file_gambar/{folder}/{filename}', $serveUploadImage)
     ->name('file.gambar');
 
 // Fallback bila document root hosting (mis. public_html) tidak di-symlink ke
-// public/uploads milik Laravel: request /uploads/... tetap dilayani dari
-// public_path('uploads/...') agar gambar di website publik & admin tampil.
+// public/uploads atau public/img milik Laravel: request tetap dilayani dari
+// public_path() agar gambar di website publik & admin tampil.
 Route::get('/uploads/{folder}/{filename}', $serveUploadImage)
     ->where('filename', '[A-Za-z0-9_.-]+')
     ->name('uploads.gambar');
+
+Route::get('/img/{path}', function (string $path) {
+    abort_if(str_contains($path, '..'), 404);
+
+    $baseDir = realpath(public_path('img'));
+    $fullPath = $baseDir ? realpath($baseDir . DIRECTORY_SEPARATOR . $path) : false;
+
+    abort_unless(
+        $baseDir !== false
+        && $fullPath !== false
+        && str_starts_with($fullPath, $baseDir . DIRECTORY_SEPARATOR)
+        && File::isFile($fullPath),
+        404
+    );
+
+    return response()->file($fullPath, [
+        'Cache-Control' => 'public, max-age=3600',
+    ]);
+})
+    ->where('path', '[A-Za-z0-9_./-]+')
+    ->name('public.img');
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('public.home');
