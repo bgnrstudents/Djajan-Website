@@ -20,7 +20,7 @@ class Pesanan extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'id_pesanan', 'id_checkout', 'id_pelanggan', 'id_umkm', 'nama_umkm_snapshot', 'tanggal_pesan', 'waktu_dibutuhkan',
+        'id_pesanan', 'id_pelanggan', 'id_umkm', 'nama_umkm_snapshot', 'tanggal_pesan', 'waktu_dibutuhkan',
         'batas_konfirmasi', 'keperluan_acara', 'metode_pengiriman', 'alamat_tujuan',
         'latitude_tujuan', 'longitude_tujuan',
         'catatan', 'metode_pembayaran', 'skema_po', 'status_pembayaran',
@@ -64,11 +64,6 @@ class Pesanan extends Model
     public function items(): HasMany
     {
         return $this->hasMany(DetailPesanan::class, 'id_pesanan', 'id_pesanan');
-    }
-
-    public function checkout(): BelongsTo
-    {
-        return $this->belongsTo(CheckoutGroup::class, 'id_checkout', 'id_checkout');
     }
 
     public function ulasan(): HasOne
@@ -116,7 +111,6 @@ class Pesanan extends Model
 
         return [
             'id_pesanan'        => $this->id_pesanan,
-            'id_checkout'       => $this->id_checkout,
             'id_pelanggan'      => (int) $this->id_pelanggan,
             'id_umkm'           => $this->id_umkm !== null ? (int) $this->id_umkm : null,
             'nama_umkm'         => $this->nama_umkm_snapshot ?? $this->umkm?->nama_usaha ?? 'UMKM',

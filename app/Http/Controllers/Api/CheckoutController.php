@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Exceptions\QrisPaymentException;
 use App\Http\Controllers\Controller;
 use App\Models\DetailPesanan;
-use App\Models\CheckoutGroup;
 use App\Models\Pelanggan;
 use App\Models\PelangganAlamat;
 use App\Models\Pesanan;
@@ -108,7 +107,7 @@ class CheckoutController extends Controller
         }
 
         $order = Pesanan::with(['items', 'umkm', 'pelanggan'])
-            ->where(fn ($query) => $query->where('id_pesanan', $id)->orWhere('id_checkout', $id))
+            ->where(fn ($query) => $query->where('id_pesanan', $id)->orWhere('midtrans_order_id', $id))
             ->first();
 
         if (!$order) {
@@ -157,7 +156,7 @@ class CheckoutController extends Controller
         }
 
         $order = Pesanan::with(['items', 'umkm', 'pelanggan'])
-            ->where(fn ($query) => $query->where('id_pesanan', $id)->orWhere('id_checkout', $id))
+            ->where(fn ($query) => $query->where('id_pesanan', $id)->orWhere('midtrans_order_id', $id))
             ->first();
 
         if (!$order) {
@@ -974,11 +973,9 @@ class CheckoutController extends Controller
 
         $grandNominalDp = collect($prepared)->sum('nominalDp');
         $grandSisaBayar = collect($prepared)->sum('sisaBayar');
-        $primarySkemaPo = $prepared[0]['skemaKode'] ?? 'ready';
 
-        $checkoutId = 'CHK-' . now()->format('YmdHis') . '-' . strtoupper(Str::random(6));
         try {
-            $checkoutResult = DB::transaction(function () use ($prepared, $checkoutId, $pelanggan, $payment, $grandTotal, $grandNominalDp, $grandSisaBayar, $primarySkemaPo, $alamat, $stockRequests, $midtransService) {
+            $checkoutResult = DB::transaction(function () use ($prepared, $pelanggan, $payment, $grandTotal, $grandNominalDp, $alamat, $stockRequests, $midtransService) {
             if ($stockRequests !== []) {
                 $lockedProducts = Produk::query()
                     ->whereIn('id_produk', array_keys($stockRequests))
@@ -997,17 +994,6 @@ class CheckoutController extends Controller
                 }
             }
 
-            CheckoutGroup::create([
-                'id_checkout' => $checkoutId,
-                'id_pelanggan' => $pelanggan->id_pelanggan,
-                'metode_pembayaran' => $payment,
-                'skema_po' => $primarySkemaPo,
-                'total_harga' => $grandTotal,
-                'nominal_dp' => $grandNominalDp,
-                'sisa_bayar' => $grandSisaBayar,
-                'payment_status' => $payment === 'cod' ? 'cod_pending' : 'pending',
-            ]);
-
             $orders = [];
             foreach ($prepared as $entry) {
                 $isPreOrderEntry = $entry['isPreOrder'] ?? false;
@@ -1023,7 +1009,6 @@ class CheckoutController extends Controller
 
                 $order = Pesanan::create([
                     'id_pesanan' => $this->buildOrderId($isPreOrderEntry),
-                    'id_checkout' => $checkoutId,
                     'id_pelanggan' => $pelanggan->id_pelanggan,
                     'id_umkm' => $entry['umkmId'],
                     'nama_umkm_snapshot' => Umkm::find($entry['umkmId'])?->nama_usaha ?? 'UMKM',
@@ -1063,6 +1048,9 @@ class CheckoutController extends Controller
                 }
                 $orders[] = $order;
             }
+
+            $primaryOrder = $orders[0];
+            $paymentOrderId = $primaryOrder->id_pesanan;
             $paymentData = [
                 'token' => '',
                 'redirect_url' => '',
@@ -1077,10 +1065,10 @@ class CheckoutController extends Controller
                     : $grandTotal;
                 if ($amountToCharge < $grandTotal) {
                     $items = [[
-                        'id' => 'DP-' . substr($checkoutId, -8),
+                        'id' => 'DP-' . substr($paymentOrderId, -8),
                         'price' => $amountToCharge,
                         'quantity' => 1,
-                        'name' => mb_substr('Uang Muka (DP) Pesanan ' . $checkoutId, 0, 50),
+                        'name' => mb_substr('Uang Muka (DP) Pesanan ' . $paymentOrderId, 0, 50),
                     ]];
                 } else {
                     $items = [];
@@ -1113,7 +1101,7 @@ class CheckoutController extends Controller
                 }
 
                 $qrisResult = $midtransService->chargeQris(
-                    $checkoutId,
+                    $paymentOrderId,
                     $amountToCharge,
                     $items,
                     [
@@ -1131,15 +1119,15 @@ class CheckoutController extends Controller
                     'transaction_id' => $qrisResult['transaction_id'] ?? '',
                 ];
                 $paymentUpdate = [
-                    'midtrans_order_id' => $paymentData['transaction_id'] ?: $checkoutId,
+                    'midtrans_order_id' => $paymentData['transaction_id'] ?: $paymentOrderId,
                     'snap_token' => $paymentData['qr_string'] ?: null,
                     'payment_url' => $paymentData['qr_code_url'] ?: null,
                 ];
-                CheckoutGroup::whereKey($checkoutId)->update($paymentUpdate);
-                Pesanan::where('id_checkout', $checkoutId)->update($paymentUpdate);
+                Pesanan::whereIn('id_pesanan', collect($orders)->pluck('id_pesanan')->all())
+                    ->update($paymentUpdate);
             }
 
-            return ['orders' => $orders, 'paymentData' => $paymentData];
+            return ['orders' => $orders, 'paymentData' => $paymentData, 'paymentOrderId' => $paymentOrderId];
         });
         } catch (QrisPaymentException $error) {
             \Log::error('Checkout QRIS could not create a payment session.', [
@@ -1159,9 +1147,10 @@ class CheckoutController extends Controller
 
         $orders = $checkoutResult['orders'];
         $paymentData = $checkoutResult['paymentData'];
+        $paymentOrderId = $checkoutResult['paymentOrderId'];
 
         return $this->sukses('Pesanan berhasil dibuat.', [
-            'id_checkout' => $checkoutId,
+            'id_pesanan' => $paymentOrderId,
             'metode_pembayaran' => $payment,
             'biaya_layanan' => (int) collect($prepared)->sum('biayaLayanan'),
             'total_harga' => $grandTotal,
@@ -1172,30 +1161,34 @@ class CheckoutController extends Controller
             'qr_code_url' => $paymentData['qr_code_url'],
             'qr_string' => $paymentData['qr_string'],
             'expiry_time' => $paymentData['expiry_time'],
-            'midtrans_order_id' => $paymentData['transaction_id'] ?: $checkoutId,
+            'midtrans_order_id' => $paymentData['transaction_id'] ?: $paymentOrderId,
             'orders' => collect($orders)->map(fn (Pesanan $order) => $order->fresh(['items.produk', 'umkm'])->keFormatJson())->all(),
         ], 201);
     }
 
+    /**
+     * Alias kompatibilitas untuk klien lama yang masih memanggil /pesanan/saya/group/{id}.
+     */
     public function group(Request $request, string $idCheckout, MidtransService $midtransService): JsonResponse
     {
         $pelanggan = $request->user();
         if (!$pelanggan instanceof Pelanggan) {
             return $this->gagal('Sesi pelanggan tidak valid.', 401);
         }
-        $group = CheckoutGroup::with('pesanan.items.produk', 'pesanan.umkm')
-            ->where('id_checkout', $idCheckout)
+        $orders = Pesanan::with('items.produk', 'umkm')
             ->where('id_pelanggan', $pelanggan->id_pelanggan)
-            ->first();
-        if (!$group) {
-            return $this->gagal('Checkout tidak ditemukan.', 404);
+            ->where(fn ($query) => $query->where('id_pesanan', $idCheckout)->orWhere('midtrans_order_id', $idCheckout))
+            ->get();
+        if ($orders->isEmpty()) {
+            return $this->gagal('Pesanan tidak ditemukan.', 404);
         }
-        $this->syncGroupPaymentStatus($group, $midtransService);
-        return $this->sukses('Checkout dimuat.', [
-            'id_checkout' => $group->id_checkout,
-            'payment_status' => $group->payment_status,
-            'orders' => $group->pesanan->map(fn (Pesanan $order) => $order->keFormatJson())->all(),
-        ]);
+        foreach ($orders as $order) {
+            $this->syncPaymentStatus($order, $midtransService);
+        }
+        $first = $orders->first();
+        return $this->sukses('Pesanan dimuat.', array_merge($first->keFormatJson(), [
+            'orders' => $orders->map(fn (Pesanan $order) => $order->keFormatJson())->all(),
+        ]));
     }
 
     public function callback(Request $request, MidtransService $midtransService): JsonResponse
@@ -1266,71 +1259,26 @@ class CheckoutController extends Controller
      */
     private function applyPaymentNotification(string $orderId, string $transactionStatus, array $payload): JsonResponse
     {
-
-        $checkoutGroup = CheckoutGroup::where('id_checkout', $orderId)
+        $orders = Pesanan::with('items.produk')
+            ->where('id_pesanan', $orderId)
             ->orWhere('midtrans_order_id', $orderId)
-            ->first();
+            ->get();
 
-        if ($checkoutGroup) {
-            $expectedAmount = ($checkoutGroup->nominal_dp > 0 && $checkoutGroup->nominal_dp < $checkoutGroup->total_harga)
-                ? (float) $checkoutGroup->nominal_dp
-                : (float) $checkoutGroup->total_harga;
-
-            $grossAmount = (float) ($payload['gross_amount'] ?? -1);
-            if ($grossAmount < 0 || abs($grossAmount - $expectedAmount) > 0.001) {
-                \Log::warning('Midtrans callback: amount mismatch (group)', [
-                    'order_id' => $orderId,
-                    'expected' => $expectedAmount,
-                    'received' => $payload['gross_amount'] ?? null,
-                ]);
-                return response()->json(['status' => 'amount_mismatch'], 200);
-            }
-            if (in_array($checkoutGroup->payment_status, ['paid', 'dp_terbayar', 'failed'], true)) {
-                return response()->json(['status' => 'success', 'payment_status' => $checkoutGroup->payment_status], 200);
-            }
-            $newStatus = $this->mapMidtransStatus($transactionStatus, $checkoutGroup->skema_po);
-            $changes = ['payment_status' => $newStatus];
-            if ($newStatus === 'paid' || $newStatus === 'dp_terbayar') {
-                $changes['dibayar_pada'] = now();
-            }
-            $checkoutGroup->update($changes);
-            $orderChanges = [
-                'payment_status'    => $newStatus,
-                'status_pembayaran' => $newStatus,
-            ];
-            if ($newStatus === 'failed') {
-                $orderChanges['status_pesanan'] = 'ditolak';
-            }
-            if ($newStatus === 'paid' || $newStatus === 'dp_terbayar') {
-                $orderChanges['dibayar_pada'] = now();
-            }
-            Pesanan::where('id_checkout', $checkoutGroup->id_checkout)->update($orderChanges);
-
-            \Log::info('Midtrans callback: checkout group updated', [
-                'checkout_id'    => $checkoutGroup->id_checkout,
-                'payment_status' => $newStatus,
-            ]);
-
-            return response()->json(['status' => 'success', 'payment_status' => $newStatus], 200);
-        }
-
-        $order = Pesanan::where('id_pesanan', $orderId)
-            ->orWhere('midtrans_order_id', $orderId)
-            ->first();
-
-        if (!$order) {
+        if ($orders->isEmpty()) {
             \Log::warning('Midtrans callback: order not found', compact('orderId'));
             return response()->json(['status' => 'not_found'], 200);
         }
 
-        $expectedAmount = ($order->nominal_dp > 0 && $order->nominal_dp < $order->total_harga)
-            ? (float) $order->nominal_dp
-            : (float) $order->total_harga;
+        $expectedAmount = (float) $orders->sum(function (Pesanan $order): float {
+            return ($order->nominal_dp > 0 && $order->nominal_dp < $order->total_harga)
+                ? (float) $order->nominal_dp
+                : (float) $order->total_harga;
+        });
 
         $grossAmount = (float) ($payload['gross_amount'] ?? -1);
         if ($grossAmount < 0 || abs($grossAmount - $expectedAmount) > 0.001) {
             \Log::warning('Midtrans callback: amount mismatch (order)', [
-                'order_id' => $order->id_pesanan,
+                'order_id' => $orderId,
                 'expected' => $expectedAmount,
                 'received' => $payload['gross_amount'] ?? null,
             ]);
@@ -1341,40 +1289,54 @@ class CheckoutController extends Controller
             return response()->json(['status' => 'ignored'], 200);
         }
 
-        if (in_array($order->payment_status, ['paid', 'dp_terbayar', 'failed'], true)) {
+        $firstOrder = $orders->first();
+        if ($orders->every(fn (Pesanan $o) => in_array($o->payment_status, ['paid', 'dp_terbayar', 'failed'], true))) {
             return response()->json([
                 'status'         => 'success',
-                'order_id'       => $order->id_pesanan,
-                'payment_status' => $order->payment_status,
+                'order_id'       => $firstOrder->id_pesanan,
+                'payment_status' => $firstOrder->payment_status,
             ], 200);
         }
 
-        $newStatus = $this->mapMidtransStatus($transactionStatus, $order->skema_po);
-        $newOrderStatus = $order->status_pesanan;
-        if ($newStatus === 'failed') {
-            $newOrderStatus = 'ditolak';
-        }
+        $finalPaymentStatus = $firstOrder->payment_status;
+        foreach ($orders as $order) {
+            if (in_array($order->payment_status, ['paid', 'dp_terbayar', 'failed'], true)) {
+                continue;
+            }
+            $newStatus = $this->mapMidtransStatus($transactionStatus, $order->skema_po);
+            $newOrderStatus = $order->status_pesanan;
+            if ($newStatus === 'failed') {
+                $newOrderStatus = 'ditolak';
+                if ($order->status_pesanan === 'diterima') {
+                    Produk::restoreStockForOrder($order);
+                }
+            }
 
-        $changes = [
-            'status_pembayaran' => $newStatus,
-            'payment_status'    => $newStatus,
-            'status_pesanan'    => $newOrderStatus,
-        ];
-        if ($newStatus === 'paid' || $newStatus === 'dp_terbayar') {
-            $changes['dibayar_pada'] = now();
+            $changes = [
+                'status_pembayaran' => $newStatus,
+                'payment_status'    => $newStatus,
+                'status_pesanan'    => $newOrderStatus,
+            ];
+            if ($newStatus === 'paid' || $newStatus === 'dp_terbayar') {
+                $changes['dibayar_pada'] = now();
+            } elseif ($newStatus === 'failed' && $order->status_pesanan !== 'ditolak') {
+                $changes['alasan_batal'] = 'Pembayaran dibatalkan atau kedaluwarsa (' . $transactionStatus . ').';
+                $changes['dibatalkan_oleh'] = 'sistem';
+                $changes['dibatalkan_pada'] = now();
+            }
+            $order->update($changes);
+            $finalPaymentStatus = $newStatus;
         }
-        $order->update($changes);
 
         \Log::info('Midtrans callback: order updated', [
-            'order_id'       => $order->id_pesanan,
-            'payment_status' => $newStatus,
-            'order_status'   => $newOrderStatus,
+            'order_id'       => $firstOrder->id_pesanan,
+            'payment_status' => $finalPaymentStatus,
         ]);
 
         return response()->json([
             'status'         => 'success',
-            'order_id'       => $order->id_pesanan,
-            'payment_status' => $newStatus,
+            'order_id'       => $firstOrder->id_pesanan,
+            'payment_status' => $finalPaymentStatus,
         ], 200);
     }
 
@@ -1419,7 +1381,7 @@ class CheckoutController extends Controller
             return;
         }
 
-        $midtransOrderId = $order->midtrans_order_id ?: ($order->id_checkout ?: $order->id_pesanan);
+        $midtransOrderId = $order->midtrans_order_id ?: $order->id_pesanan;
 
         try {
             $payload = $midtransService->getTransactionStatus($midtransOrderId);
@@ -1462,59 +1424,6 @@ class CheckoutController extends Controller
             $order->update($changes);
             $order->refresh();
         }
-    }
-
-    private function syncGroupPaymentStatus(CheckoutGroup $group, MidtransService $midtransService): void
-    {
-        if (!in_array($group->metode_pembayaran, ['qris', 'midtrans'], true)
-            || in_array($group->payment_status, ['paid', 'failed'], true)) {
-            return;
-        }
-
-        $midtransOrderId = $group->midtrans_order_id ?: $group->id_checkout;
-
-        try {
-            $payload = $midtransService->getTransactionStatus($midtransOrderId);
-        } catch (\Throwable $exception) {
-            // Fallback ke verifyViaApi
-            $payload = $midtransService->verifyViaApi($midtransOrderId);
-            if (empty($payload)) {
-                \Log::warning('Midtrans checkout group status sync failed', [
-                    'checkout_id' => $group->id_checkout,
-                    'message' => $exception->getMessage(),
-                ]);
-                return;
-            }
-        }
-
-        $status = (string) ($payload['transaction_status'] ?? '');
-        $newStatus = $this->mapMidtransStatus($status, $group->skema_po);
-        if ($newStatus === $group->payment_status) {
-            return;
-        }
-        $group->update([
-            'payment_status' => $newStatus,
-            'dibayar_pada' => ($newStatus === 'paid' || $newStatus === 'dp_terbayar') ? now() : $group->dibayar_pada,
-        ]);
-        $changes = [
-            'payment_status' => $newStatus,
-            'status_pembayaran' => $newStatus,
-        ];
-        if ($newStatus === 'failed') {
-            $changes['status_pesanan'] = 'ditolak';
-            $changes['alasan_batal'] = 'Pembayaran dibatalkan atau kedaluwarsa (' . $status . ').';
-            $changes['dibatalkan_oleh'] = 'sistem';
-            $changes['dibatalkan_pada'] = now();
-            foreach ($group->pesanan as $orderItem) {
-                if ($orderItem->status_pesanan === 'diterima') {
-                    Produk::restoreStockForOrder($orderItem);
-                }
-            }
-        }
-        if ($newStatus === 'paid' || $newStatus === 'dp_terbayar') {
-            $changes['dibayar_pada'] = now();
-        }
-        Pesanan::where('id_checkout', $group->id_checkout)->update($changes);
     }
 
     private function buildOrderId(bool $isPreOrder = true): string

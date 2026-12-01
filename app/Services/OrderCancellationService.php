@@ -36,7 +36,7 @@ class OrderCancellationService
             if ($isPaid) {
                 $order->status_refund = 'perlu_refund';
                 if (in_array($order->metode_pembayaran, ['qris', 'midtrans'], true)) {
-                    $targetId = $order->id_checkout ?? $order->id_pesanan;
+                    $targetId = $order->midtrans_order_id ?: $order->id_pesanan;
                     $paidAmount = ($order->nominal_dp > 0 && $order->nominal_dp < $order->total_harga)
                         ? (int) $order->nominal_dp
                         : (int) $order->total_harga;
@@ -54,7 +54,7 @@ class OrderCancellationService
                 if (in_array($order->metode_pembayaran, ['qris', 'midtrans'], true)) {
                     $order->payment_status = 'cancel';
                     $order->status_pembayaran = 'batal';
-                    $targetId = $order->id_checkout ?? $order->id_pesanan;
+                    $targetId = $order->midtrans_order_id ?: $order->id_pesanan;
                     $this->midtransService->cancelTransaction($targetId);
                 }
             }

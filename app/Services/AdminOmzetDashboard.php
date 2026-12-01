@@ -14,7 +14,7 @@ class AdminOmzetDashboard
         $totals = DB::query()
             ->fromSub(clone $orders, 'pesanan')
             ->join('detail_pesanan', 'detail_pesanan.id_pesanan', '=', 'pesanan.id_pesanan')
-            ->selectRaw("COUNT(DISTINCT COALESCE(NULLIF(pesanan.id_checkout, ''), pesanan.id_pesanan)) as total_transaksi")
+            ->selectRaw('COUNT(DISTINCT pesanan.id_pesanan) as total_transaksi')
             ->selectRaw('COUNT(DISTINCT pesanan.id_umkm) as total_umkm_terjual')
             ->selectRaw('COALESCE(SUM(detail_pesanan.subtotal), 0) as total_omzet')
             ->selectRaw('COALESCE(SUM(detail_pesanan.jumlah), 0) as total_produk_terjual')
@@ -32,7 +32,6 @@ class AdminOmzetDashboard
             ->join('umkm', 'umkm.id_umkm', '=', 'pesanan.id_umkm')
             ->select(
                 'pesanan.id_pesanan',
-                'pesanan.id_checkout',
                 'pesanan.nama_umkm_snapshot',
                 'pesanan.status_pesanan',
                 'pesanan.status_pembayaran',
@@ -46,7 +45,6 @@ class AdminOmzetDashboard
             ->selectRaw('SUM(detail_pesanan.subtotal) as omzet')
             ->groupBy(
                 'pesanan.id_pesanan',
-                'pesanan.id_checkout',
                 'pesanan.nama_umkm_snapshot',
                 'pesanan.status_pesanan',
                 'pesanan.status_pembayaran',
@@ -63,7 +61,6 @@ class AdminOmzetDashboard
                 'tanggal' => $row->tanggal,
                 'nama_umkm' => $row->nama_umkm_snapshot ?: $row->nama_usaha,
                 'id_pesanan' => $row->id_pesanan,
-                'id_checkout' => $row->id_checkout,
                 'status_pesanan' => $row->status_pesanan,
                 'status_pembayaran' => $row->status_pembayaran ?: $row->payment_status,
                 'omzet' => (int) $row->omzet,
@@ -154,7 +151,7 @@ class AdminOmzetDashboard
         $totals = DB::query()
             ->fromSub(clone $orders, 'pesanan')
             ->join('detail_pesanan', 'detail_pesanan.id_pesanan', '=', 'pesanan.id_pesanan')
-            ->selectRaw("COUNT(DISTINCT COALESCE(NULLIF(pesanan.id_checkout, ''), pesanan.id_pesanan)) as total_transaksi")
+            ->selectRaw('COUNT(DISTINCT pesanan.id_pesanan) as total_transaksi')
             ->selectRaw('COUNT(DISTINCT pesanan.id_umkm) as total_umkm_terjual')
             ->selectRaw('COALESCE(SUM(detail_pesanan.subtotal), 0) as total_omzet')
             ->selectRaw('COALESCE(SUM(detail_pesanan.jumlah), 0) as total_produk_terjual')
@@ -255,7 +252,6 @@ class AdminOmzetDashboard
             ->select(
                 'pesanan.id_pesanan',
                 'pesanan.id_umkm',
-                'pesanan.id_checkout',
                 'pesanan.nama_umkm_snapshot',
                 'pesanan.dibayar_pada',
                 'pesanan.tanggal_pesan',
@@ -346,7 +342,6 @@ class AdminOmzetDashboard
             ->join('umkm', 'umkm.id_umkm', '=', 'pesanan.id_umkm')
             ->select(
                 'pesanan.id_pesanan',
-                'pesanan.id_checkout',
                 'pesanan.id_umkm',
                 'pesanan.nama_umkm_snapshot',
                 'pesanan.status_pesanan',
@@ -362,7 +357,6 @@ class AdminOmzetDashboard
             ->selectRaw('SUM(detail_pesanan.subtotal) as omzet_produk')
             ->groupBy(
                 'pesanan.id_pesanan',
-                'pesanan.id_checkout',
                 'pesanan.id_umkm',
                 'pesanan.nama_umkm_snapshot',
                 'pesanan.status_pesanan',
@@ -385,7 +379,6 @@ class AdminOmzetDashboard
         return $orders
             ->map(fn (object $row): array => [
                 'id_pesanan' => $row->id_pesanan,
-                'id_checkout' => $row->id_checkout,
                 'tanggal' => $row->tanggal,
                 'nama_umkm' => $row->nama_umkm_snapshot ?: $row->nama_usaha,
                 'jumlah_produk' => (int) $row->jumlah_produk,
