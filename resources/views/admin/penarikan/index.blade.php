@@ -72,37 +72,37 @@
         <table class="w-full text-sm">
             <thead>
                 <tr class="bg-gray-50/80 border-b border-gray-200 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                    <th class="py-3.5 px-5">UMKM</th>
-                    <th class="py-3.5 px-5">Nominal</th>
-                    <th class="py-3.5 px-5">Rekening Tujuan</th>
-                    <th class="py-3.5 px-5">Tanggal Request</th>
-                    <th class="py-3.5 px-5">Status</th>
-                    <th class="py-3.5 px-5 text-right">Aksi</th>
+                    <th class="py-3.5 pl-5 pr-3 whitespace-nowrap">UMKM</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">Nominal</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">Rekening Tujuan</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">Tanggal Request</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">Status</th>
+                    <th class="py-3.5 pl-3 pr-5 text-right whitespace-nowrap">Aksi</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
 
                 @forelse($penarikan as $item)
-                <tr class="hover:bg-gray-50/60 transition-colors">
-                    <td class="py-4 px-5">
-                        <div class="font-medium text-gray-900">{{ $item->umkm->nama_usaha ?? '-' }}</div>
+                <tr class="hover:bg-gray-50/60 transition-colors align-middle">
+                    <td class="py-4 pl-5 pr-3 whitespace-nowrap">
+                        <div class="font-semibold text-gray-900">{{ $item->umkm->nama_usaha ?? '-' }}</div>
                         <div class="text-xs text-gray-500 mt-0.5">ID: {{ $item->id_umkm }}</div>
                     </td>
-                    <td class="py-4 px-5">
-                        <span class="font-semibold text-gray-900">Rp {{ number_format($item->nominal, 0, ',', '.') }}</span>
+                    <td class="py-4 px-3 whitespace-nowrap">
+                        <span class="font-bold text-gray-900 tabular-nums">Rp {{ number_format($item->nominal, 0, ',', '.') }}</span>
                     </td>
-                    <td class="py-4 px-5">
-                        <div class="text-gray-900">{{ $item->bank_nama ?? '-' }}</div>
-                        <div class="text-xs text-gray-500 font-mono mt-0.5">{{ $item->no_rekening ?? '-' }}</div>
+                    <td class="py-4 px-3 min-w-[165px]">
+                        <div class="font-medium text-gray-900 whitespace-nowrap">{{ $item->bank_nama ?? '-' }}</div>
+                        <div class="text-xs text-gray-500 font-mono mt-0.5 whitespace-nowrap">{{ $item->no_rekening ?? '-' }}</div>
                         <div class="text-xs text-gray-400">a.n. {{ $item->atas_nama ?? '-' }}</div>
                     </td>
-                    <td class="py-4 px-5 text-gray-600 text-xs">
-                        {{ $item->created_at->format('d M Y, H:i') }}
+                    <td class="py-4 px-3 text-xs text-gray-600">
+                        <div class="whitespace-nowrap">{{ $item->created_at->format('d M Y, H:i') }}</div>
                         @if($item->catatan_umkm)
-                        <div class="text-gray-400 mt-1 italic">"{{ $item->catatan_umkm }}"</div>
+                        <div class="text-gray-400 mt-1 italic max-w-[190px] leading-snug">"{{ $item->catatan_umkm }}"</div>
                         @endif
                     </td>
-                    <td class="py-4 px-5">
+                    <td class="py-4 px-3">
                         @php
                             $badgeClass = match($item->status) {
                                 'menunggu' => 'bg-amber-50 text-amber-700 border-amber-200',
@@ -112,26 +112,26 @@
                                 default    => 'bg-gray-50 text-gray-600 border-gray-200',
                             };
                         @endphp
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border {{ $badgeClass }}">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border whitespace-nowrap {{ $badgeClass }}">
                             {{ $item->labelStatus() }}
                         </span>
                         @if($item->dikonfirmasi_pada)
-                        <div class="text-xs text-gray-400 mt-1">{{ $item->dikonfirmasi_pada->format('d M Y') }}</div>
+                        <div class="text-xs text-gray-400 mt-1 whitespace-nowrap">{{ $item->dikonfirmasi_pada->format('d M Y') }}</div>
                         @endif
                         @if($item->catatan_admin)
-                        <div class="text-xs text-gray-500 mt-1 italic">"{{ $item->catatan_admin }}"</div>
+                        <div class="text-xs text-gray-500 mt-1 italic max-w-[180px] leading-snug">"{{ $item->catatan_admin }}"</div>
                         @endif
                     </td>
-                    <td class="py-4 px-5 text-right">
+                    <td class="py-4 pl-3 pr-5 text-right whitespace-nowrap">
                         @if(in_array($item->status, ['menunggu', 'diproses']))
-                        <div class="flex items-center justify-end gap-2">
+                        <div class="inline-flex items-center justify-end gap-1.5">
 
                             {{-- Tombol Proses (menunggu → diproses) --}}
                             @if($item->status === 'menunggu')
-                            <form action="{{ route('admin.penarikan.proses', $item) }}" method="POST">
+                            <form action="{{ route('admin.penarikan.proses', $item) }}" method="POST" class="inline">
                                 @csrf
                                 <button type="submit"
-                                    class="px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">
+                                    class="inline-flex items-center px-2.5 py-1.5 text-xs font-medium rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors whitespace-nowrap">
                                     Tandai Diproses
                                 </button>
                             </form>
@@ -140,23 +140,23 @@
                             {{-- Tombol Konfirmasi --}}
                             <button type="button"
                                 onclick="bukaModalPenarikan('modal-konfirmasi-{{ $item->id }}')"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
+                                class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">
                                 ✓ Konfirmasi Transfer
                             </button>
 
                             {{-- Tombol Tolak --}}
                             <button type="button"
                                 onclick="bukaModalPenarikan('modal-tolak-{{ $item->id }}')"
-                                class="px-3 py-1.5 text-xs font-medium rounded-lg bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition-colors">
+                                class="inline-flex items-center px-2.5 py-1.5 text-xs font-medium rounded-lg bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition-colors whitespace-nowrap">
                                 Tolak
                             </button>
                         </div>
                         @elseif($item->status === 'selesai')
-                            <div class="flex items-center justify-end gap-2">
+                            <div class="inline-flex items-center justify-end gap-1.5">
                                 @if($item->urlBuktiTransfer())
                                 <button type="button"
                                     onclick="bukaModalPenarikan('modal-bukti-{{ $item->id }}')"
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors whitespace-nowrap">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
                                     </svg>
@@ -165,7 +165,7 @@
                                 @endif
                                 <button type="button"
                                     onclick="bukaModalPenarikan('modal-upload-bukti-{{ $item->id }}')"
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 transition-colors">
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 transition-colors whitespace-nowrap">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
                                     </svg>
