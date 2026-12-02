@@ -1580,8 +1580,9 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
 
 
             <div class="mb-4">
-                <a href="{{ asset('apk/djajan.apk') }}"
-                    download
+                <a href="https://github.com/bgnrstudents/djajan-mobile/releases/latest/download/djajan.apk"
+                    download="djajan.apk"
+                    rel="noopener noreferrer"
                     class="group inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-sm font-semibold text-[#111827] hover:bg-gray-100 transition-all duration-300 shadow-xl">
                     <svg class="w-5 h-5 transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -1592,7 +1593,7 @@ $kategoriList = $displayProducts->pluck('kategori')->filter()->unique()->values(
 
 
             <p class="text-sm text-white/50">
-                Versi 1.0.0 &middot; 15 MB &middot; Android 5.0+
+                Versi 1.0.0 &middot; 73 MB &middot; Android 5.0+
             </p>
 
         </div>
